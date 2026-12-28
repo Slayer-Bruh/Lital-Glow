@@ -96,11 +96,12 @@ img{display:block;height:auto}
 </style>
 <main id="top">
 <section class="hero" id="hero">
-<img class="still" src="still.webp" width="1080" height="1230" alt=""><img class="lital" src="lital.webp" width="910" height="1430" alt="איור של ליטל עם שיער אדום אסוף, שמלה ורודה ומברשת איפור">
-<img class="arc" src="arc.webp" width="850" height="670" alt=""><img class="bow" src="bow.webp" width="686" height="1100" alt="">
+<img data-depth=".9" class="still" src="still.webp" width="1080" height="1230" alt=""><img data-depth=".5" class="lital" src="lital.webp" width="910" height="1430" alt="איור של ליטל עם שיער אדום אסוף, שמלה ורודה ומברשת איפור">
+<img data-depth=".5" class="arc" src="arc.webp" width="850" height="670" alt=""><img class="bow" src="bow.webp" width="686" height="1100" alt="">
 <img class="star" src="star.webp" width="120" height="130" alt="" style="--x:27%;--y:19%"><img class="star" src="star.webp" width="120" height="130" alt="" style="--x:68%;--y:24%;animation-delay:-1.500s"><img class="star" src="star.webp" width="120" height="130" alt="" style="--x:30%;--y:52%;animation-delay:-2.700s">
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
 <div class="mid">
-<img class="logo" src="logo.webp" width="1200" height="866" alt="ליטל Glow, ימי הולדת בוטיק לילדות">
+<div class="logo"><img src="logo.webp" width="1200" height="866" alt="ליטל Glow, ימי הולדת בוטיק לילדות"><span></span></div>
 <h1>רגעים קסומים שנשארים בלב</h1>
 <p>גלאם, ספא ויצירה. ליטל מגיעה עד אליכן והילדה שלך במרכז.</p>
 <a class="btn" href="#book">בדיקת תאריך ליום ההולדת</a>
@@ -124,9 +125,9 @@ img{display:block;height:auto}
 <section id="parties" class="sec"><div class="wrap">
 <h2>גלאם, ספא ויצירה, הכול באירוע אחד</h2><div class="line" aria-hidden="true"><svg><use href="#heart"/></svg></div>
 <div class="worlds">
-<article class="world"><div class="ring"><img src="w1.webp" width="600" height="600" alt=""></div><div><h3>גלאם</h3><p>מברשות, נצנצים ומראה. כל ילדה מקבלת את רגע הכוכבת שלה.</p></div></article>
-<article class="world"><div class="ring"><img src="w2.webp" width="600" height="600" alt=""></div><div><h3>ספא</h3><p>מוזיקה רגועה, לק בצבע שבחרו והרבה פינוק. יום כיף של גדולות.</p></div></article>
-<article class="world"><div class="ring"><img src="w3.webp" width="600" height="600" alt=""></div><div><h3>יצירה</h3><p>כל ילדה מעצבת פריט אישי משלה, ולוקחת אותו הביתה.</p></div></article>
+<article class="world"><div class="ring tilt"><img src="w1.webp" width="600" height="600" alt=""></div><div><h3>גלאם</h3><p>מברשות, נצנצים ומראה. כל ילדה מקבלת את רגע הכוכבת שלה.</p></div></article>
+<article class="world"><div class="ring tilt"><img src="w2.webp" width="600" height="600" alt=""></div><div><h3>ספא</h3><p>מוזיקה רגועה, לק בצבע שבחרו והרבה פינוק. יום כיף של גדולות.</p></div></article>
+<article class="world"><div class="ring tilt"><img src="w3.webp" width="600" height="600" alt=""></div><div><h3>יצירה</h3><p>כל ילדה מעצבת פריט אישי משלה, ולוקחת אותו הביתה.</p></div></article>
 </div></div></section>
 
 <style>
@@ -166,16 +167,16 @@ img{display:block;height:auto}
 <div class="txt"><h2>כל ילדה חוזרת הביתה עם מתנה</h2>
 <p>תיק שקוף קטן וממותג, ובתוכו:</p>
 <ul><li><svg aria-hidden="true"><use href="#tote"/></svg>היצירה שהיא הכינה</li><li><svg aria-hidden="true"><use href="#scrunch"/></svg>גומיית סקראנצ׳י</li><li><svg aria-hidden="true"><use href="#clip"/></svg>קליפס פרח</li></ul></div>
-<div class="pouch" role="img" aria-label="איור של תיק שקוף ממותג ובתוכו סקראנצ׳י, קליפס פרח, יצירה וכרטיס ביקור">
+<div class="pouch tilt" role="img" aria-label="איור של תיק שקוף ממותג ובתוכו סקראנצ׳י, קליפס פרח, יצירה וכרטיס ביקור">
 <svg viewBox="0 0 430 500" aria-hidden="true">
 <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#f9c5d4" stop-opacity=".45"/></linearGradient></defs>
 <ellipse cx="215" cy="478" rx="180" ry="16" fill="#e58fa6" opacity=".35"/>
 <path d="M135 128V88c0-88 160-88 160 0v40" fill="none" stroke="#e08ca2" stroke-width="17" stroke-linecap="round"/><path d="M132 126V88c0-90 158-90 162-4" fill="none" stroke="#fbd3de" stroke-width="6" stroke-linecap="round"/>
 <path d="M42 122h346l18 330a24 24 0 0 1-24 26H48a24 24 0 0 1-24-26z" fill="#fff5f7"/>
 <g transform="rotate(9 320 390)"><rect x="262" y="352" width="124" height="76" rx="7" fill="#fff" stroke="#e7a893"/><path d="M324 404c-11-8-15-13-15-19 0-9 12-11 15-3 3-8 15-6 15 3 0 6-4 11-15 19z" fill="url(#gd)"/></g>
-<use href="#comb" x="146" y="318" width="142" height="142" transform="rotate(-10 217 389)"/>
-<use href="#scrunch" x="34" y="332" width="134" height="134"/>
-<use href="#clip" x="258" y="130" width="112" height="112" transform="rotate(12 314 186)"/>
+<g class="fl"><use href="#comb" x="146" y="318" width="142" height="142" transform="rotate(-10 217 389)"/></g>
+<g class="fl b"><use href="#scrunch" x="34" y="332" width="134" height="134"/></g>
+<g class="fl c"><use href="#clip" x="258" y="130" width="112" height="112" transform="rotate(12 314 186)"/></g>
 <path d="M42 122h346l18 330a24 24 0 0 1-24 26H48a24 24 0 0 1-24-26z" fill="url(#gl)" stroke="#eda3b6" stroke-width="3"/>
 <path d="M66 172L52 420" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".9"/><path d="M88 172l-6 90" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
 <path d="M36 108h358a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8v-18a8 8 0 0 1 8-8z" fill="url(#pk)" stroke="#e08ca2" stroke-width="1.500"/><g fill="url(#gd)"><circle cx="133" cy="125" r="8"/><circle cx="295" cy="125" r="8"/></g>
@@ -258,6 +259,54 @@ footer a:hover{transform:translateY(-4px)}footer a:hover svg{background:var(--ro
 <nav aria-label="קשר ורשתות"><a href="https://wa.me/972555653390" aria-label="וואטסאפ" title="וואטסאפ"><svg aria-hidden="true"><use href="#wa"/></svg></a><a href="https://www.instagram.com/lital.glow/" aria-label="אינסטגרם" title="אינסטגרם"><svg aria-hidden="true"><use href="#ig"/></svg></a><a href="https://www.tiktok.com/@lital.glow" aria-label="טיקטוק" title="טיקטוק"><svg aria-hidden="true"><use href="#tt"/></svg></a><a href="https://www.facebook.com/LitGolan" aria-label="פייסבוק" title="פייסבוק"><svg aria-hidden="true"><use href="#fb"/></svg></a></nav>
 </div></footer>
 
+<style>
+/* תנועה ועומק */
+.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.mid{position:relative;z-index:2}
+.logo{position:relative;filter:drop-shadow(0 7px 9px #b34a5a40)}
+.logo img{width:100%}
+.logo span{position:absolute;inset:0;-webkit-mask:url(logo.webp) center/100% 100%;mask:url(logo.webp) center/100% 100%;background:linear-gradient(105deg,#fff0 42%,#fffd 50%,#fff0 58%) 130% 0/260% 100% no-repeat;animation:shine 6s 1s ease-in-out infinite}
+@keyframes shine{0%{background-position:130% 0}38%,100%{background-position:-40% 0}}
+.hero>.still{left:-1.100vw}.hero>.lital{right:-.7vw}
+@media(min-width:801px){.hero>.arc{right:-.7vw}.hero>.bow{left:-1.200vw}}
+@media(max-width:800px){.hero>.arc{left:-.7vw}.hero>.bow{right:-2vw}}
+.hero>.bow{top:-6px}
+.hero .bow{transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-.9deg}50%{rotate:.9deg}}
+[data-depth]{translate:var(--px,0) var(--py,0);will-change:translate}
+.btn{position:relative;overflow:hidden;box-shadow:inset 0 2px 1px #ffffff59,inset 0 -4px 6px #7d263459,0 10px 20px -8px #b34a5acc;transition:translate .2s,box-shadow .2s}
+.btn:hover{translate:0 -2px}.btn:active{translate:0 2px;box-shadow:inset 0 3px 7px #7d263480}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 40%,#ffffff70 50%,#fff0 60%) 130% 0/260% 100% no-repeat;animation:shine 6s 3s ease-in-out infinite;pointer-events:none}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.ring{position:relative;background:none!important;box-shadow:0 26px 34px -18px #b34a5a99,0 6px 10px -4px #b34a5a4d}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(glitter.webp) center/200px;animation:spin 50s linear infinite}
+.ring::after{content:"";position:absolute;inset:11px;border-radius:50%;box-shadow:inset 0 10px 18px #b34a5a4d,inset 0 -4px 10px #ffffffb3;pointer-events:none}
+.ring img{position:relative}
+@keyframes spin{to{transform:rotate(1turn)}}
+.world.in{animation:rise .9s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*.12s)}
+@keyframes rise{from{translate:0 46px;scale:.93}}
+#how{position:relative;isolation:isolate;overflow:hidden}
+#how::before{content:"";position:absolute;z-index:-1;inset:-30%;background:linear-gradient(115deg,#fff0 30%,#ffffff80 42%,#fff0 52%,#ffffff4d 62%,#fff0 72%);animation:satin 16s ease-in-out infinite alternate}
+@keyframes satin{from{transform:translateX(-14%)}to{transform:translateX(14%)}}
+.h{filter:drop-shadow(0 8px 7px #8c304047)}
+.in .h{animation:beat 1.100s cubic-bezier(.3,1.500,.5,1) backwards;animation-delay:calc(var(--i)*.22s)}
+@keyframes beat{0%{scale:.55}35%{scale:1.160}55%{scale:.96}75%{scale:1.060}100%{scale:1}}
+.pouch{filter:drop-shadow(0 24px 22px #b34a5a4d)}
+.fl{animation:fl 5s ease-in-out infinite}.fl.b{animation-duration:6.500s;animation-delay:-2s}.fl.c{animation-duration:5.800s;animation-delay:-3.500s}
+@keyframes fl{50%{transform:translateY(-9px)}}
+#gift li svg{box-shadow:0 8px 14px -6px #b34a5a80,inset 0 2px 3px #fff}
+#gift li.in{animation:slide .7s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*.14s)}
+@keyframes slide{from{translate:34px 0}}
+fieldset label{transition:translate .2s,box-shadow .2s;box-shadow:0 8px 14px -9px #b34a5a66}
+fieldset label:hover{translate:0 -3px}
+fieldset input:checked+label{box-shadow:0 14px 22px -10px #b34a5a99}
+fieldset input:checked+label svg{animation:beat .7s cubic-bezier(.3,1.500,.5,1)}
+label.f input,label.f select{box-shadow:inset 0 3px 6px #b34a5a1f}
+footer a{box-shadow:0 10px 16px -7px #8c304099}
+.pop{position:fixed;z-index:9;width:22px;pointer-events:none;margin:-12px}
+</style>
+
+
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -279,6 +328,46 @@ $('f').addEventListener('submit',e=>{e.preventDefault();$('go').click()});
 const now=new Date();$('day').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 upd();
 const io=new IntersectionObserver(es=>$('hd').classList.toggle('on',!es[0].isIntersecting));io.observe($('hero'));
+}
+
+// תנועה: נצנצים, עומק בגלילה ובעכבר. כבוי למי שביקשה פחות תנועה במכשיר
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),hero=document.getElementById('hero'),cv=document.getElementById('dust'),g=cv.getContext('2d');
+const q=s=>[...document.querySelectorAll(s)],clamp=(v,m)=>Math.max(-m,Math.min(m,v));
+q('.world,#how li,#gift li').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}));
+q('.world,#how li,#gift li').forEach(e=>seen.observe(e));
+
+let W,H,P=[],vis=true,raf=0,last=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ P=Array.from({length:W<800?24:44},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()**2*5,v:5+Math.random()*12,p:Math.random()*6.3,s:.7+Math.random()*1.4,c:Math.random()<.5?'#fff':'#dc9478'}))};
+const frame=t=>{raf=0;const dt=Math.min((t-last)/1000,.05);last=t;g.clearRect(0,0,W,H);
+ for(const a of P){a.y-=a.v*dt;a.p+=a.s*dt;if(a.y<-8){a.y=H+8;a.x=Math.random()*W}
+  const x=a.x+Math.sin(a.p)*9,r=a.r;g.globalAlpha=.12+.75*Math.sin(a.p*1.3)**2;g.fillStyle=a.c;g.beginPath();
+  if(r>2.2){const k=r*.16,R=r*1.5;g.moveTo(x,a.y-R);g.quadraticCurveTo(x+k,a.y-k,x+R,a.y);g.quadraticCurveTo(x+k,a.y+k,x,a.y+R);g.quadraticCurveTo(x-k,a.y+k,x-R,a.y);g.quadraticCurveTo(x-k,a.y-k,x,a.y-R)}else g.arc(x,a.y,r*.8,0,7);
+  g.fill()}
+ go()};
+const go=()=>{if(!raf&&vis&&!calm.matches&&!document.hidden)raf=requestAnimationFrame(frame)};
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;go()}).observe(hero);
+document.addEventListener('visibilitychange',go);
+new ResizeObserver(()=>{if(hero.clientWidth!==W||Math.abs(hero.clientHeight-H)>80)size()}).observe(hero);
+
+const L=q('[data-depth]'),T=q('.tilt');let mx=0,tick=0;
+const move=()=>{tick=0;const on=!calm.matches,y=Math.min(scrollY,hero.offsetHeight),vh=innerHeight;
+ L.forEach(e=>{const d=+e.dataset.depth;e.style.setProperty('--px',on?mx*d*innerWidth*.011+'px':'0px');e.style.setProperty('--py',on?y*d*.12+'px':'0px')});
+ T.forEach(e=>{if(e.matches(':hover'))return;const r=e.getBoundingClientRect(),k=clamp((r.top+r.height/2-vh/2)/vh,.6);e.style.setProperty('--rx',on?-k*20+'deg':'0deg');e.style.setProperty('--ry',on?k*26+'deg':'0deg')})};
+const ask=()=>{tick||=requestAnimationFrame(move)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+calm.addEventListener('change',()=>{g.clearRect(0,0,W,H);ask();go()});
+if(matchMedia('(hover:hover)').matches){
+ hero.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;ask()});
+ T.forEach(e=>{e.addEventListener('pointermove',v=>{if(calm.matches)return;const r=e.getBoundingClientRect();e.style.setProperty('--ry',clamp((v.clientX-r.left)/r.width-.5,.5)*28+'deg');e.style.setProperty('--rx',-clamp((v.clientY-r.top)/r.height-.5,.5)*28+'deg')});e.addEventListener('pointerleave',()=>setTimeout(ask,30))});
+}
+// פיזור נצנצים קטן כשבוחרים יצירה
+q('fieldset input').forEach(i=>i.addEventListener('change',()=>{if(calm.matches||!i.labels[0].animate)return;const r=i.labels[0].querySelector('svg').getBoundingClientRect();
+ for(let n=0;n<9;n++){const s=new Image;s.src='star.webp';s.alt='';s.className='pop';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.append(s);
+  const a=n/9*6.28,d=55+Math.random()*35;s.animate([{transform:'scale(.2)'},{opacity:1,offset:.5},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(90deg) scale(1.100)`,opacity:0}],{duration:850,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>s.remove()}}));
+move();
 }
 </script>
 </body>
