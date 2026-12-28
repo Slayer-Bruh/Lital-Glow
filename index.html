@@ -22,7 +22,7 @@ h1,h2,h3{font-weight:500;line-height:1.12;color:var(--rose);text-wrap:balance}
 h2{font-size:clamp(34px,4.600vw,54px);text-align:center}
 a{color:inherit;text-underline-offset:6px}
 img{display:block;height:auto}
-.mid .logo,.soon img,.invite>img[src*=logo],footer img{transform:translateX(8.700%)} /* מרכוז לפי הכתר והשם, לא לפי זנב הלב */
+.mid .logo,.soon img,footer img{transform:translateX(8.700%)} /* מרכוז לפי הכתר והשם, לא לפי זנב הלב */
 .wrap{max-width:1180px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
 .sec{padding-block:clamp(64px,8vw,112px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 32px;border-radius:99px;background:var(--rose);color:#fff;font-weight:500;font-size:19px;line-height:1.2;text-decoration:none}
@@ -201,9 +201,8 @@ img{display:block;height:auto}
 
 <style>
 #book{background:var(--white)}
-#book .wrap{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:48px clamp(36px,6vw,84px);align-items:center}
-#book h2{text-align:start}
-#book h2+p{margin:14px 0 28px}
+#book .wrap{max-width:760px}
+#book h2+p{margin:14px auto 32px;max-width:30em;text-align:center;text-wrap:balance}
 form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
 fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 legend,label.f{font-weight:500}
@@ -221,14 +220,7 @@ label.f select{background-image:linear-gradient(45deg,transparent 50%,#b34a5a 50
 .full{grid-column:1/-1}
 .full .btn{width:100%;min-height:62px;font-size:20px}
 .full p{margin-top:12px;font-size:17px;text-align:center}
-.frame{width:min(100%,420px);margin:auto;padding:10px;border-radius:30px;background:url(glitter.webp) center/200px;box-shadow:0 30px 60px -26px #b34a5a99}
-.invite{position:relative;isolation:isolate;aspect-ratio:3/4.600;overflow:hidden;border-radius:21px;background:var(--pink);text-align:center;padding:9% 8% 0}
-.invite>img{position:relative;width:60%;margin:auto}
-.invite>.b{position:absolute;z-index:-1;right:0;top:0;width:30%}
-.invite>.s{position:absolute;z-index:-1;left:0;bottom:0;width:100%}
-.invite b{display:block;font-weight:500;font-size:clamp(30px,8vw,40px);line-height:1.1;margin:12px 0 6px;color:var(--rose);overflow-wrap:anywhere}
-.invite span{display:block;line-height:1.450}
-@media(max-width:800px){#book .wrap{grid-template-columns:1fr}#book h2{text-align:center}#book h2+p{text-align:center}}
+
 </style>
 <section id="book" class="sec"><div class="wrap">
 <div>
@@ -249,11 +241,6 @@ label.f select{background-image:linear-gradient(45deg,transparent 50%,#b34a5a 50
 <p>מעדיפה לדבר? <a href="tel:+972555653390" dir="ltr">055-565-3390</a></p></div>
 </form>
 </div>
-<div class="frame" aria-hidden="true"><div class="invite">
-<img class="b" src="bow.webp" width="686" height="1100" alt=""><img class="s" src="scene.webp" width="1600" height="1186" alt="">
-<img src="logo-small.webp" width="460" height="307" alt="">
-<b id="i1">יום הולדת!</b><span id="i2"></span><span id="i3"></span><span id="i4"></span>
-</div></div>
 </div></section>
 </main>
 
@@ -284,10 +271,6 @@ $('reel').innerHTML=VIDEOS.map(v=>`<figure><video src="${v.src}" ${v.poster?`pos
 const upd=()=>{
  const w=document.querySelector('[name=w]:checked')?.value||'',n=$('girl').value.trim(),a=$('age').value,d=$('day').value,m=$('many').value,t=$('town').value.trim();
  const date=d?d.split('-').reverse().map(Number).join('.'):'';
- $('i1').textContent=n?(a?`${n} בת ${a}!`:`${n} חוגגת!`):(a?`חוגגות ${a}!`:'יום הולדת!');
- $('i2').textContent='גלאם, ספא ויצירה';
- $('i4').textContent=w?`יוצרות ${w}`:'';
- $('i3').textContent=[date,t].filter(Boolean).join(', ')||'התאריך שלך כאן';
  const msg=['היי ליטל, אשמח לפרטים על הפעלה ליום הולדת',`יצירה: ${w||'עוד לא החלטנו'}`,n&&`שם הילדה: ${n}`,a&&`גיל: ${a}`,date&&`תאריך: ${date}`,m&&`כמה ילדות: ${m}`,t&&`איפה: ${t}`].filter(Boolean).join('\n');
  $('go').href='https://wa.me/972555653390?text='+encodeURIComponent(msg);
 };
