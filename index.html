@@ -1,113 +1,256 @@
-<!doctype html>
-<html lang="he">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ליטל Glow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ימי הולדת בוטיק לילדות: גלאם, ספא ויצירה. ליטל מגיעה עד אליכן.">
+<meta property="og:title" content="ליטל Glow | ימי הולדת בוטיק לילדות">
+<meta property="og:description" content="גלאם, ספא ויצירה. ליטל מגיעה עד אליכן.">
+<meta property="og:image" content="https://litalglow.com/share.jpg">
+<meta property="og:url" content="https://litalglow.com">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fee6ec">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--pink:#fee6ec;--satin:#f9c5d4;--white:#fffafb;--rose:#b34a5a;--ink:#6b2735}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--pink);color:var(--ink);font:400 18px/1.6 Fredoka,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:500;line-height:1.12;color:var(--rose);text-wrap:balance}
+h2{font-size:clamp(34px,4.600vw,54px);text-align:center}
+a{color:inherit;text-underline-offset:6px}
+img{display:block;height:auto}
+.mid .logo,.soon img,.invite>img[src*=logo],footer img{transform:translateX(8.700%)} /* מרכוז לפי הכתר והשם, לא לפי זנב הלב */
+.wrap{max-width:1180px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
+.sec{padding-block:clamp(64px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 32px;border-radius:99px;background:var(--rose);color:#fff;font-weight:500;font-size:19px;line-height:1.2;text-decoration:none}
+.btn:hover{background:#963947}
+.btn svg{width:24px;height:24px;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.line{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;color:var(--rose)}
+.line::before,.line::after{content:"";width:min(24vw,150px);height:4px;background:currentColor;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.line::before{transform:scaleX(-1)}
+.line svg{width:34px;height:32px;fill:none;stroke:currentColor;stroke-width:3.500}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 34 32"><path d="M17 29C7 21 3 16 3 10.500 3 6 6.300 3 10 3c3.200 0 5.600 1.800 7 5 1.400-3.200 3.800-5 7-5 3.700 0 7 3 7 7.500C31 16 27 21 17 29z" stroke-linejoin="round"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.800-1 1.600-1 2.300.1 1 .5 1.900 1.100 2.700 1.300 2 3 3.400 5.300 4.200 1.500.5 2.100.4 2.800.3.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200l-.5-.300Z"/></symbol>
+</svg>
 
-    <title>Lital Glow</title>
+<style>
+#hd{position:fixed;inset:0 0 auto;z-index:5;background:var(--white);box-shadow:0 2px 18px #b34a5a2e;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}
+#hd.on{transform:none;visibility:visible}
+#hd .wrap{display:flex;align-items:center;gap:30px;height:74px}
+#hd img{height:62px;width:auto}
+#hd nav{display:flex;gap:28px;margin-inline-start:auto}
+#hd nav a{text-decoration:none;font-weight:500;padding:10px 0}
+#hd nav a:hover{text-decoration:underline}
+#hd .btn{min-height:46px;padding:8px 24px;font-size:17px}
+@media(max-width:800px){#hd nav{display:none}#hd .btn{margin-inline-start:auto}}
+</style>
+<header id="hd"><div class="wrap">
+<a href="#top" aria-label="ליטל Glow, לראש הדף"><img src="logo-small.webp" width="460" height="307" alt=""></a>
+<nav aria-label="ראשי"><a href="#parties">ההפעלות</a><a href="#how">איך זה עובד</a><a href="#videos" id="vnav" hidden>סרטונים</a></nav>
+<a class="btn" href="#book">בדיקת תאריך</a>
+</div></header>
 
-    <meta
-      name="description"
-      content="Lital Glow - הפעלות יום הולדת קסומות לילדות עם יצירה, דמיון והמון אהבה"
-    />
+<style>
+.hero{position:relative;overflow:hidden;min-height:max(46vw,min(100svh,900px));display:grid;place-items:center;text-align:center;isolation:isolate}
+.hero>img{position:absolute;z-index:-1}
+.still{left:0;bottom:0;width:36vw}.lital{right:0;bottom:0;width:min(33vw,60svh)}
+.hero .bow{left:0;top:0;width:17vw;transform:scaleX(-1)}
+.hero .arc{right:0;top:0;width:23vw;transform:scaleX(-1)}
+.scene{display:none!important}
+.mid{width:min(36vw,520px);padding:32px 0 44px}
+.mid .logo{width:100%}
+.hero h1{font-size:clamp(30px,3.100vw,46px);margin-top:26px}
+.hero p{margin:12px auto 24px;max-width:21em;text-wrap:balance}
+.star{left:var(--x);top:var(--y);width:44px;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.7)}}
+@media(max-width:800px){
+.hero{display:block;min-height:0}
+.still,.lital{display:none}
+.hero .scene{display:block!important;position:static;width:100%;margin-top:-10px;position:relative;z-index:-1}
+.hero .bow{left:auto;right:0;width:33vw;transform:none}
+.hero .arc{right:auto;left:0;width:39vw;transform:none}
+.mid{width:auto;padding:86px 20px 0}
+.mid .logo{width:min(82vw,430px);margin:auto}
+.hero h1{font-size:clamp(27px,7.600vw,40px);margin-top:18px}
+.hero p{margin:8px auto 18px}
+.mid .btn{width:min(100%,380px)}
+.star{width:32px}.star:nth-of-type(5){left:3%;top:15%}.star:nth-of-type(6){left:66%;top:12.500%}.star:nth-of-type(7){left:86%;top:38%}
+}
+</style>
+<main id="top">
+<section class="hero" id="hero">
+<img class="still" src="still.webp" width="1080" height="1230" alt=""><img class="lital" src="lital.webp" width="910" height="1430" alt="איור של ליטל עם שיער אדום אסוף, שמלה ורודה ומברשת איפור">
+<img class="arc" src="arc.webp" width="850" height="670" alt=""><img class="bow" src="bow.webp" width="686" height="1100" alt="">
+<img class="star" src="star.webp" width="120" height="130" alt="" style="--x:27%;--y:19%"><img class="star" src="star.webp" width="120" height="130" alt="" style="--x:68%;--y:24%;animation-delay:-1.500s"><img class="star" src="star.webp" width="120" height="130" alt="" style="--x:30%;--y:52%;animation-delay:-2.700s">
+<div class="mid">
+<img class="logo" src="logo.webp" width="1200" height="866" alt="ליטל Glow, ימי הולדת בוטיק לילדות">
+<h1>רגעים קסומים שנשארים בלב</h1>
+<p>גלאם, ספא ויצירה. ליטל מגיעה עד אליכן והילדה שלך במרכז.</p>
+<a class="btn" href="#book">בדיקת תאריך ליום ההולדת</a>
+</div>
+<img class="scene" src="scene.webp" width="1600" height="1186" alt="ליטל ליד אגרטל ורדים, בקבוק בושם וקופסה ורודה">
+</section>
 
-    <!-- WhatsApp / Facebook / Instagram Preview -->
-    <meta property="og:title" content="Lital Glow - הפעלות יום הולדת קסומות" />
+<style>
+#parties{background:var(--white)}
+.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,60px);text-align:center}
+.ring{width:min(100%,300px);margin:0 auto 22px;padding:11px;border-radius:50%;background:url(glitter.webp) center/200px;box-shadow:0 18px 36px -16px #b34a5a80}
+.ring img{width:100%;border-radius:50%;border:5px solid var(--white)}
+.world h3{font-size:42px}
+.world p{margin:8px auto 10px;max-width:19em;text-wrap:balance}
+.world a{display:inline-block;padding:10px;font-weight:500;color:var(--rose)}
+@media(max-width:800px){.worlds{grid-template-columns:1fr;gap:34px}
+.world{display:grid;grid-template-columns:136px 1fr;column-gap:20px;text-align:start;align-items:center}
+.ring{margin:0;padding:7px;background-size:130px}.ring img{border-width:3px}
+.world h3{font-size:34px}.world p{margin:4px 0 0;text-wrap:wrap;font-size:17px;line-height:1.500}.world a{padding:8px 0}}
+</style>
+<section id="parties" class="sec"><div class="wrap">
+<h2>שלושה עולמות, והיא בוחרת</h2><div class="line" aria-hidden="true"><svg><use href="#heart"/></svg></div>
+<div class="worlds">
+<article class="world"><div class="ring"><img src="w1.webp" width="600" height="600" alt=""></div><div><h3>גלאם</h3><p>מברשות, נצנצים ומראה. כל ילדה מקבלת את רגע הכוכבת שלה.</p><a href="#book" data-pick="glam">לבחור גלאם</a></div></article>
+<article class="world"><div class="ring"><img src="w2.webp" width="600" height="600" alt=""></div><div><h3>ספא</h3><p>מוזיקה רגועה, לק בצבע שבחרו והרבה פינוק. יום כיף של גדולות.</p><a href="#book" data-pick="spa">לבחור ספא</a></div></article>
+<article class="world"><div class="ring"><img src="w3.webp" width="600" height="600" alt=""></div><div><h3>יצירה</h3><p>צבעים, קישוטים ודמיון. כל אחת יוצרת משהו משלה ולוקחת הביתה.</p><a href="#book" data-pick="craft">לבחור יצירה</a></div></article>
+</div></div></section>
 
-    <meta
-      property="og:description"
-      content="הפעלות יום הולדת ייחודיות לילדות עם יצירה, דמיון והמון אהבה"
-    />
+<style>
+#how{background:var(--satin)}
+#how h2,#how h3,#how .line{color:#8c3040}
+#how ol{list-style:none;margin:clamp(36px,5vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;text-align:center;counter-reset:s}
+#how li{counter-increment:s}
+.h{position:relative;width:92px;height:86px;margin:0 auto 14px}
+.h svg{width:100%;height:100%;fill:var(--white);stroke:#8c3040;stroke-width:1.200}
+.h::after{content:counter(s);position:absolute;inset:0 0 8px;display:grid;place-items:center;font-size:32px;font-weight:500;color:#8c3040}
+#how h3{font-size:25px;margin-bottom:6px}
+@media(max-width:800px){#how ol{grid-template-columns:1fr;gap:26px}#how li{display:grid;grid-template-columns:78px 1fr;column-gap:18px;text-align:start;align-items:center}.h{width:78px;height:73px;margin:0}}
+</style>
+<section id="how" class="sec"><div class="wrap">
+<h2>את מזמינה חברות, ליטל מביאה את הקסם</h2><div class="line" aria-hidden="true"><svg><use href="#heart"/></svg></div>
+<ol>
+<li><div class="h"><svg aria-hidden="true"><use href="#heart"/></svg></div><div><h3>כותבות בוואטסאפ</h3><p>תאריך, גיל וכמה ילדות. ליטל חוזרת עם זמינות והצעה.</p></div></li>
+<li><div class="h"><svg aria-hidden="true"><use href="#heart"/></svg></div><div><h3>מתאימות את החוויה</h3><p>בוחרות עולם, צבעים ונושא שהיא הכי אוהבת.</p></div></li>
+<li><div class="h"><svg aria-hidden="true"><use href="#heart"/></svg></div><div><h3>ליטל מגיעה אליכן</h3><p>עם העיצוב והציוד להפעלה, ישר למקום שבחרתן.</p></div></li>
+<li><div class="h"><svg aria-hidden="true"><use href="#heart"/></svg></div><div><h3>חוגגות</h3><p>הילדות נהנות, ואת סוף סוף אורחת במסיבה של הבת שלך.</p></div></li>
+</ol></div></section>
 
-    <meta property="og:image" content="https://litalglow.com/Preview.png" />
+<style>
+#videos{background:var(--rose);color:#fff}
+#videos h2,#videos .line{color:#fff}
+#videos :focus-visible{outline-color:#fff}
+.reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(32px,5vw,52px);padding:4px;scrollbar-width:none}
+.reel>*{flex:1 0 min(68vw,240px);scroll-snap-align:center;aspect-ratio:9/16;margin:0;padding:8px;border-radius:26px;background:url(glitter.webp) center/180px}
+.reel video,.soon{width:100%;height:100%;border-radius:19px;object-fit:cover;display:block;background:var(--pink)}
+.reel .soon{display:grid;place-items:center;align-content:center;gap:20px;color:var(--rose);font-weight:500}
+.soon img{width:72%}
+.more{text-align:center;margin-top:28px}.more a{display:inline-block;padding:10px;font-weight:500}
+</style>
+<section id="videos" class="sec" hidden><div class="wrap">
+<h2>ככה זה נראה במסיבה</h2><div class="line" aria-hidden="true"><svg><use href="#heart"/></svg></div>
+<div class="reel" id="reel" tabindex="0" aria-label="סרטונים מההפעלות"></div>
+<p class="more"><a href="https://www.instagram.com/lital.glow/">עוד רגעים באינסטגרם</a></p>
+</div></section>
 
-    <meta property="og:url" content="https://litalglow.com" />
+<style>
+#book{background:var(--white)}
+#book .wrap{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:48px clamp(36px,6vw,84px);align-items:center}
+#book h2{text-align:start}
+#book h2+p{margin:14px 0 28px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+legend,label.f{font-weight:500}
+legend{padding:0;margin-bottom:6px}
+fieldset input{position:absolute;opacity:0}
+fieldset label{display:grid;place-items:center;min-height:56px;border-radius:99px;background:var(--pink);font-weight:500;font-size:19px;cursor:pointer}
+fieldset input:checked+label{background:var(--rose);color:#fff}
+fieldset input:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px}
+label.f{display:grid;gap:6px}
+label.f input,label.f select{width:100%;height:56px;border:2px solid transparent;border-radius:18px;background:var(--pink);color:var(--ink);font:400 18px Fredoka,Arial,sans-serif;padding:0 18px;appearance:none;-webkit-appearance:none}
+label.f input:focus,label.f select:focus{border-color:var(--rose);outline:0}
+label.f select{background-image:linear-gradient(45deg,transparent 50%,#b34a5a 50%),linear-gradient(-45deg,transparent 50%,#b34a5a 50%);background-size:7px 7px;background-position:18px 24px,25px 24px;background-repeat:no-repeat}
+.full{grid-column:1/-1}
+.full .btn{width:100%;min-height:62px;font-size:20px}
+.full p{margin-top:12px;font-size:17px;text-align:center}
+.frame{width:min(100%,420px);margin:auto;padding:10px;border-radius:30px;background:url(glitter.webp) center/200px;box-shadow:0 30px 60px -26px #b34a5a99}
+.invite{position:relative;isolation:isolate;aspect-ratio:3/4.600;overflow:hidden;border-radius:21px;background:var(--pink);text-align:center;padding:9% 8% 0}
+.invite>img{position:relative;width:60%;margin:auto}
+.invite>.b{position:absolute;z-index:-1;right:0;top:0;width:30%}
+.invite>.s{position:absolute;z-index:-1;left:0;bottom:0;width:100%}
+.invite b{display:block;font-weight:500;font-size:clamp(30px,8vw,40px);line-height:1.1;margin:12px 0 6px;color:var(--rose);overflow-wrap:anywhere}
+.invite span{display:block;line-height:1.450}
+@media(max-width:800px){#book .wrap{grid-template-columns:1fr}#book h2{text-align:center}#book h2+p{text-align:center}}
+</style>
+<section id="book" class="sec"><div class="wrap">
+<div>
+<h2>מתי חוגגות?</h2>
+<p>ממלאות כמה פרטים והם נשלחים לליטל בוואטסאפ. אפשר לשלוח גם אם עוד לא החלטתן הכול.</p>
+<form id="f">
+<fieldset><legend>איזה עולם?</legend>
+<input type="radio" name="w" id="glam" value="גלאם" checked><label for="glam">גלאם</label>
+<input type="radio" name="w" id="spa" value="ספא"><label for="spa">ספא</label>
+<input type="radio" name="w" id="craft" value="יצירה"><label for="craft">יצירה</label></fieldset>
+<label class="f">שם הילדה<input id="girl" maxlength="18" autocomplete="off"></label>
+<label class="f">בת כמה תהיה?<input id="age" type="number" inputmode="numeric" min="1" max="18"></label>
+<label class="f">תאריך רצוי<input id="day" type="date"></label>
+<label class="f">כמה ילדות?<select id="many"><option value="">עוד לא יודעת</option><option>עד 8</option><option>9 עד 12</option><option>13 עד 18</option><option>יותר מ־18</option></select></label>
+<label class="f full">עיר או יישוב<input id="town" maxlength="30" autocomplete="address-level2"></label>
+<div class="full"><a class="btn" id="go" href="https://wa.me/972555653390"><svg aria-hidden="true"><use href="#wa"/></svg>לשלוח לליטל בוואטסאפ</a>
+<p>מעדיפה לדבר? <a href="tel:+972555653390" dir="ltr">055-565-3390</a></p></div>
+</form>
+</div>
+<div class="frame" aria-hidden="true"><div class="invite">
+<img class="b" src="bow.webp" width="686" height="1100" alt=""><img class="s" src="scene.webp" width="1600" height="1186" alt="">
+<img src="logo-small.webp" width="460" height="307" alt="">
+<b id="i1">יום הולדת!</b><span id="i2"></span><span id="i3"></span>
+</div></div>
+</div></section>
+</main>
 
-    <meta property="og:type" content="website" />
+<style>
+footer{background:var(--satin);text-align:center;padding-block:52px 44px}
+footer img{width:min(64vw,250px);margin:auto}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 28px;margin-top:14px;font-weight:500}
+footer a{display:inline-block;padding:10px 0}
+</style>
+<footer><div class="wrap">
+<img src="logo-small.webp" width="460" height="307" alt="ליטל Glow">
+<p>ימי הולדת בוטיק לילדות</p>
+<nav aria-label="קשר ורשתות"><a href="https://wa.me/972555653390">וואטסאפ</a><a href="https://www.instagram.com/lital.glow/">אינסטגרם</a><a href="https://www.tiktok.com/@lital.glow">טיקטוק</a><a href="https://www.facebook.com/LitGolan">פייסבוק</a></nav>
+</div></footer>
 
-    <meta name="twitter:card" content="summary_large_image" />
+<script>
+{
+const $=i=>document.getElementById(i);
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+// סרטונים: שורה לכל סרטון, למשל {src:'video1.mp4',poster:'video1.jpg',name:'ספא'}
+const VIDEOS=[];
+// האזור מוסתר כל עוד אין סרטונים
+$('videos').hidden=$('vnav').hidden=!VIDEOS.length;
+$('reel').innerHTML=VIDEOS.map(v=>`<figure><video src="${v.src}" ${v.poster?`poster="${v.poster}"`:''} aria-label="${v.name}" controls playsinline preload="metadata"></video></figure>`).join('');
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <link rel="stylesheet" href="main.css" />
-  </head>
-
-  <body>
-    <div class="card">
-      <div class="profile-image">
-        <img src="Lital.png" alt="Lital Glow" />
-      </div>
-
-      <div class="brand">LITAL GLOW</div>
-
-      <div class="line"></div>
-
-      <h1>
-        רגעים קסומים<br />
-        שנשארים בלב
-      </h1>
-
-      <p>
-        הפעלות יום הולדת ייחודיות לילדות<br />
-        עם יצירה, דמיון והמון אהבה
-      </p>
-
-      <div class="buttons">
-        <a
-          class="instagram"
-          href="https://www.instagram.com/lital.glow/"
-          target="_blank"
-        >
-          <i class="fa-brands fa-instagram"></i>
-          Instagram
-        </a>
-
-        <a
-          class="tiktok"
-          href="https://www.tiktok.com/@lital.glow"
-          target="_blank"
-        >
-          <i class="fa-brands fa-tiktok"></i>
-          TikTok
-        </a>
-
-        <a
-          class="facebook"
-          href="https://www.facebook.com/LitGolan"
-          target="_blank"
-        >
-          <i class="fa-brands fa-facebook-f"></i>
-          Facebook
-        </a>
-
-        <a
-          class="whatsapp"
-          href="https://wa.me/972555653390?text=שלום%20אשמח%20לשמוע%20פרטים%20על%20הפעלה%20ליום%20הולדת"
-          target="_blank"
-        >
-          <i class="fa-brands fa-whatsapp"></i>
-          WhatsApp
-        </a>
-      </div>
-
-      <div class="info">
-        <span>ימי הולדת בוטיק</span>
-        <span>עיצוב והפעלות</span>
-        <span>חוויה אישית</span>
-      </div>
-
-      <footer>צרי קשר וניצור יחד אירוע בלתי נשכח 💕</footer>
-    </div>
-  </body>
+const upd=()=>{
+ const w=document.querySelector('[name=w]:checked').value,n=$('girl').value.trim(),a=$('age').value,d=$('day').value,m=$('many').value,t=$('town').value.trim();
+ const date=d?d.split('-').reverse().map(Number).join('.'):'';
+ $('i1').textContent=n?(a?`${n} בת ${a}!`:`${n} חוגגת!`):(a?`חוגגות ${a}!`:'יום הולדת!');
+ $('i2').textContent=`מסיבת ${w}`;
+ $('i3').textContent=[date,t].filter(Boolean).join(', ')||'התאריך שלך כאן';
+ const msg=['היי ליטל, אשמח לפרטים על הפעלה ליום הולדת',`עולם: ${w}`,n&&`שם הילדה: ${n}`,a&&`גיל: ${a}`,date&&`תאריך: ${date}`,m&&`כמה ילדות: ${m}`,t&&`איפה: ${t}`].filter(Boolean).join('\n');
+ $('go').href='https://wa.me/972555653390?text='+encodeURIComponent(msg);
+};
+$('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
+$('f').addEventListener('submit',e=>{e.preventDefault();$('go').click()});
+document.querySelectorAll('[data-pick]').forEach(l=>l.addEventListener('click',()=>{$(l.dataset.pick).checked=true;upd()}));
+const now=new Date();$('day').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+upd();
+const io=new IntersectionObserver(es=>$('hd').classList.toggle('on',!es[0].isIntersecting));io.observe($('hero'));
+}
+</script>
+</body>
 </html>
