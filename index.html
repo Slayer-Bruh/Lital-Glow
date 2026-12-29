@@ -330,7 +330,8 @@ form[hidden],#done[hidden]{display:none}
 <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="full"><p class="oops" id="oops" role="alert"></p>
 <button class="btn" id="go">להשאיר פרטים</button>
-<p>הפרטים נשמרים אצל ליטל ומשמשים רק לתיאום יום ההולדת.</p>
+<p>מיד אחרי זה אפשר להמשיך איתי בוואטסאפ, בלי לכתוב הכול שוב.</p>
+<p>הפרטים נשמרים אצלי ומשמשים רק לתיאום יום ההולדת.</p>
 <p>מעדיפה לדבר? <a href="tel:+972555653390" dir="ltr">055-565-3390</a></p></div>
 </form>
 <div id="done" tabindex="-1" hidden>
@@ -428,7 +429,7 @@ $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
 // השארת פרטים: נפתח ליד באפליקציה של ליטל, ואז מציעים להמשיך לוואטסאפ
 const ref=self.crypto?.randomUUID?.();
 const done=(ok,mom)=>{$('dt').textContent=ok?`הפרטים אצלי${mom?`, תודה ${mom}`:', תודה'}!`:'הפרטים לא נשמרו';
- $('dp').textContent=ok?'אחזור אלייך בקרוב עם תאריכים פנויים. אפשר גם לכתוב לי כבר עכשיו, ההודעה מוכנה עם כל הפרטים.':'משהו השתבש בדרך. שלחי לי אותם בוואטסאפ, ההודעה כבר כתובה ומוכנה.';
+ $('dp').textContent=ok?'נשאר רק להגיד לי היי בוואטסאפ. ההודעה כבר כתובה עם כל הפרטים, ושם נסגור תאריך. לא נוח עכשיו? אחזור אלייך בטלפון שהשארת.':'משהו השתבש בדרך. שלחי לי אותם בוואטסאפ, ההודעה כבר כתובה ומוכנה.';
  $('f').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('book').scrollIntoView({block:'start'})};
 $('f').addEventListener('submit',async e=>{e.preventDefault();const g=i=>$(i).value.trim();
  if(g('tel').replace(/\D/g,'').length<9){$('oops').textContent='צריך מספר טלפון כדי שאוכל לחזור אלייך';$('tel').focus();return}
