@@ -104,7 +104,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--rose) 50%),l
 <input type="text" name="username" value="lital" autocomplete="username" hidden>
 <label id="gcl">קוד הפעלה<input id="gc" autocomplete="off" dir="ltr"></label>
 <label>סיסמה<input id="gw" type="password" required minlength="1" maxlength="72" dir="ltr"></label>
-<p class="err" id="ge" role="alert"></p><button class="btn wide" id="gb"></button>
+<p class="err" id="ge" role="alert"></p><button class="btn wide" id="gb"></button><button type="button" class="del" id="gs"></button>
 </form></div>
 
 <div id="app" hidden>
@@ -234,11 +234,14 @@ $('main').addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.va
 
 /* כניסה */
 let setup=null;
-const gate=()=>{$('app').hidden=true;$('gate').hidden=false;const m=location.hash.match(/^#setup=([\w-]+)$/);setup=!!m;$('gcl').hidden=!setup;$('gc').value=m?m[1]:'';$('gt').textContent=setup?'ברוכה הבאה, ליטל':'היי ליטל';$('gp').textContent=setup?'בוחרים סיסמה לאפליקציה, לפחות 8 תווים. רק את יודעת אותה.':'';$('gb').textContent=setup?'לשמור ולהיכנס':'כניסה';$('gw').autocomplete=setup?'new-password':'current-password';$('gw').value='';$('ge').textContent=''};
+const gate=force=>{$('app').hidden=true;$('gate').hidden=false;const m=location.hash.match(/^#setup=([\w-]+)$/);setup=force??!!m;$('gs').textContent=setup?'כבר יש לי סיסמה':'כניסה ראשונה? יש לי קוד הפעלה';$('gcl').hidden=!setup;$('gc').value=m?m[1]:'';$('gt').textContent=setup?'ברוכה הבאה, ליטל':'היי ליטל';$('gp').textContent=setup?'בוחרים סיסמה לאפליקציה, לפחות 8 תווים. רק את יודעת אותה.':'';$('gb').textContent=setup?'לשמור ולהיכנס':'כניסה';$('gw').autocomplete=setup?'new-password':'current-password';$('gw').value='';$('ge').textContent=''};
+$('gs').onclick=()=>gate(!setup);
 $('gate').firstElementChild.addEventListener('submit',async e=>{e.preventDefault();const b=$('gb'),w=$('gw').value;if(setup&&w.length<8)return $('ge').textContent=ERR.short;b.disabled=true;$('ge').textContent='';
  try{const r=setup?await rpc('glow_setup',{p_code:$('gc').value.trim().toUpperCase(),p_password:w}):await rpc('glow_login',{p_password:w});if(r.token){keep(r.token);history.replaceState(null,'',location.pathname);$('gw').value='';start()}else $('ge').textContent=ERR[r.error]||'משהו לא עבד'}catch{$('ge').textContent='אין חיבור כרגע. נסי שוב'}b.disabled=false});
 const start=async()=>{$('gate').hidden=true;$('app').hidden=false;draw();if(await api('all'))draw();else if(token)$('main').innerHTML=empty('לא הצלחתי לטעון. בדקי את החיבור ונסי שוב.','<button class="btn" id="re">לנסות שוב</button>'),$('re').onclick=start};
 const refresh=async()=>{if(!token||document.hidden||S.open||$('ask').open||!loaded)return;const n=D.deals.length;if(await api('all',{},true)&&!S.open){if(D.deals.length>n)toast('הגיע ליד חדש!');draw()}};
+/* כפתור החזרה באפליקציית האנדרואיד */
+self.glowBack=()=>{if($('ask').open){$('ask').close();return true}if(S.open){close();return true}if(token&&tab!=='home'){tab='home';find='';draw();scrollTo(0,0);return true}return false};
 setInterval(refresh,45000);document.addEventListener('visibilitychange',refresh);
 token&&!location.hash.startsWith('#setup=')?start():gate();
 }
