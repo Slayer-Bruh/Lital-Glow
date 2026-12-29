@@ -43,7 +43,7 @@ nav b{position:absolute;top:7px;inset-inline-start:calc(50% + 7px);min-width:20p
 /* סיכום */
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--satin);border-radius:22px;overflow:hidden;margin-bottom:26px}
 .sum div{background:var(--white);padding:15px 18px}.sum b{display:block;font-weight:500;font-size:29px;line-height:1.15;color:var(--rose)}
-section{margin-bottom:28px}section>h2{margin-bottom:10px}
+main section{margin-bottom:28px}main section>h2{margin-bottom:10px}
 .list{display:grid;gap:10px}
 .card{width:100%;text-align:start;border:0;background:var(--white);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
 .card .acts{display:flex;gap:8px;grid-row:1/3;grid-column:2}
@@ -61,22 +61,24 @@ section{margin-bottom:28px}section>h2{margin-bottom:10px}
 .pre{white-space:pre-line}
 @media(min-width:800px){.sum{grid-template-columns:repeat(4,1fr)}.list{grid-template-columns:1fr 1fr}}
 /* חלון עריכה */
+.box{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:11px 10px;background:var(--white);border-radius:20px;padding:14px;border:0;margin:0}
+.box>h3{grid-column:1/-1;font-size:18px;color:var(--rose);display:flex;justify-content:space-between;align-items:baseline;gap:10px}.box>h3 small{font-size:15px;font-weight:400;color:var(--soft)}
 dialog{border:0;padding:0;color:inherit;background:var(--white)}dialog::backdrop{background:#4a162480}
-#sheet{width:min(100%,620px);max-width:none;max-height:94dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
+#sheet{background:var(--pink);width:min(100%,620px);max-width:none;max-height:94dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
 @media(min-width:800px){#sheet{margin:auto;border-radius:28px}}
-#sheet form{padding:0 18px calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
-.bar{grid-column:1/-1;position:sticky;top:0;z-index:2;background:var(--white);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;margin-bottom:-6px}
-.foot{grid-column:1/-1;position:sticky;bottom:0;z-index:2;background:var(--white);padding:12px 0 4px;display:flex;gap:10px}.foot .btn:first-child{flex:1}
-label{display:grid;gap:5px;font-weight:500;font-size:16px}.w{grid-column:1/-1}
-input,select,textarea{width:100%;min-height:50px;border:2px solid transparent;border-radius:16px;background:var(--pink);padding:0 14px;font-weight:400;font-size:17px;appearance:none;-webkit-appearance:none}
-.find,#gate input{background:var(--white)}input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:0}
+#sheet form{padding:0 18px calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{grid-column:1/-1;position:sticky;top:0;z-index:2;background:var(--pink);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 8px;margin-bottom:-8px}
+.foot{grid-column:1/-1;position:sticky;bottom:0;z-index:2;background:var(--pink);padding:10px 0 4px;display:flex;gap:10px}.foot .btn:first-child{flex:1}
+label{display:grid;gap:3px;font-weight:500;font-size:15px}.w{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:44px;border:2px solid transparent;border-radius:13px;background:var(--pink);padding:0 12px;font-weight:400;font-size:16px;appearance:none;-webkit-appearance:none}
+.find,#gate input{background:var(--white)}#gate input{min-height:50px}input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:0}
 input[type=date],input[type=time]{display:flex;align-items:center}
-textarea{padding:12px 14px;min-height:92px;resize:vertical}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--rose) 50%),linear-gradient(-45deg,transparent 50%,var(--rose) 50%);background-size:6px 6px;background-position:14px 22px,20px 22px;background-repeat:no-repeat;padding-left:32px}
+textarea{padding:9px 12px;min-height:76px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--rose) 50%),linear-gradient(-45deg,transparent 50%,var(--rose) 50%);background-size:6px 6px;background-position:14px 18px,20px 18px;background-repeat:no-repeat;padding-left:32px}
 .seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0}
-.seg input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}.seg label{display:grid;place-items:center;min-height:46px;border-radius:99px;background:var(--pink);cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}.seg label{display:grid;place-items:center;min-height:42px;border-radius:99px;background:var(--pink);cursor:pointer}
 .seg input:checked+label{background:var(--rose);color:#fff}.seg input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
-.quick{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick .btn{padding:8px 6px;font-size:16px}
+.quick{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick .btn{min-height:44px;padding:6px;font-size:15px}
 .note{grid-column:1/-1;background:#fdf0cd;border-radius:16px;padding:11px 15px}
 .del{grid-column:1/-1;justify-self:center;border:0;background:none;min-height:44px;color:#a3162c;text-decoration:underline;text-underline-offset:4px}
 .sw{grid-column:1/-1;display:flex;align-items:center;gap:12px}.sw input{width:26px;min-height:26px;height:26px;padding:0;border:2px solid var(--rose);border-radius:8px;flex:none}.sw input:checked{background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M4 10l4 4 8-8'/%3E%3C/svg%3E") center/18px no-repeat}
@@ -181,30 +183,23 @@ const S=$('sheet');let snap='',onSave=null,cur=null;
 const inp=(k,l,v,a='',c='')=>`<label class="${c}">${l}<input name="${k}" value="${h(v)}" ${a}></label>`;
 const sel=(k,l,v,o,c='')=>`<label class="${c}">${l}<select name="${k}">${o.map(([a,b])=>`<option value="${h(a)}" ${String(v??'')===String(a)?'selected':''}>${h(b)}</option>`).join('')}</select></label>`;
 const vals=()=>{const f=S.querySelector('form'),o=Object.fromEntries(new FormData(f));f.querySelectorAll('[type=checkbox]').forEach(c=>o[c.name]=c.checked);return o};
-const sheet=(title,body,save)=>{S.innerHTML=`<form novalidate><div class="bar"><h2>${title}</h2><button type="button" class="round" style="background:var(--pink)" data-do="close" aria-label="סגירה">${ico('x')}</button></div>${body}${save?'<div class="foot"><button class="btn">שמירה</button></div>':''}</form>`;onSave=save;S.showModal();S.scrollTop=0;S.querySelector('.bar button').focus();snap=JSON.stringify(vals())};
+const box=(t,b,m='')=>`<section class="box"><h3>${t}${m?`<small>${m}</small>`:''}</h3>${b}</section>`;
+const sheet=(title,body,save)=>{if(!body.includes('class="box"')){const i=body.indexOf('<button type="button" class="del"');body=`<div class="box">${i<0?body:body.slice(0,i)}</div>${i<0?'':body.slice(i)}`}S.innerHTML=`<form novalidate><div class="bar"><h2>${title}</h2><button type="button" class="round" data-do="close" aria-label="סגירה">${ico('x')}</button></div>${body}${save?'<div class="foot"><button class="btn">שמירה</button></div>':''}</form>`;onSave=save;S.showModal();S.scrollTop=0;S.querySelector('.bar button').focus();snap=JSON.stringify(vals())};
 const ask=(t,y)=>new Promise(r=>{const a=$('ask');a.querySelector('p').textContent=t;$('yes').textContent=y;$('yes').onclick=()=>{r(true);a.close()};$('no').onclick=()=>a.close();a.onclose=()=>r(false);a.showModal()});
 const close=async()=>{if(onSave&&JSON.stringify(vals())!==snap&&!await ask('לסגור בלי לשמור את השינויים?','לסגור'))return;S.close()};
 S.addEventListener('cancel',e=>{if(e.target===S){e.preventDefault();close()}});S.addEventListener('click',e=>{if(e.target===S)close()});
 
 const dealSheet=(d,nw)=>{cur=d;const with_=(a,v)=>[['','לא נבחר'],...a.map(x=>[x,x]),...(v&&!a.includes(v)?[[v,v]]:[])],pk=D.packages.filter(p=>p.active||p.id===d.package_id);
  sheet(nw?'ליד חדש':h(who(d)),`
- ${nw?'':`<p class="w muted">הגיעה דרך ${SRC[d.source]}, ${new Date(d.created_at).toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</p>`}
- <fieldset class="seg" aria-label="שלב">${Object.entries(ST).map(([k,v])=>`<input type="radio" name="status" id="s-${k}" value="${k}" ${k===d.status?'checked':''}><label for="s-${k}">${v}</label>`).join('')}</fieldset>
- <div class="quick"><button type="button" class="btn alt" data-do="wa">${ico('wa','ic')}וואטסאפ</button><button type="button" class="btn alt" data-do="call">${ico('tel')}להתקשר</button><button type="button" class="btn alt" data-do="gcal">${ico('cal')}ליומן</button></div>
- <p class="note" id="clash" hidden></p>
- ${inp('name','שם האמא',d.name,'maxlength="80"')}${inp('phone','טלפון',d.phone,'type="tel" dir="ltr" maxlength="20" style="text-align:right"')}
- ${inp('child','שם הילדה',d.child,'maxlength="60"')}${inp('age','גיל',d.age,'type="number" inputmode="numeric" min="1" max="99"')}
- ${inp('event_date','תאריך',d.event_date,'type="date"')}${inp('event_time','שעה',d.event_time?.slice(0,5),'type="time"')}
- ${inp('place','איפה',d.place,'maxlength="120"','w')}
- ${sel('girls','כמה בנות',d.girls,with_(GR,d.girls))}${sel('craft','יצירה',d.craft,with_(CR,d.craft))}
- ${sel('package_id','חבילה',d.package_id,[['',pk.length?'לא נבחרה':'עוד אין חבילות'],...pk.map(p=>[p.id,p.name+(p.price==null?'':', '+nis(p.price))])],'w')}
- ${inp('price','מחיר בשקלים',d.price==null?'':+d.price,'type="number" inputmode="decimal" min="0"')}${inp('paid','כמה שולם',+d.paid||'','type="number" inputmode="decimal" min="0" placeholder="0"')}
- <button type="button" class="btn alt w" data-do="quote">${ico('wa','ic')}לשלוח הצעת מחיר בוואטסאפ</button>
- ${inp('follow_up','לחזור אליה בתאריך',d.follow_up,'type="date"')}${sel('source','איך הגיעה',d.source,Object.entries(SRC))}
- <label class="w">הערות<textarea name="notes" maxlength="4000">${h(d.notes)}</textarea></label>
+ ${box('סטטוס',`<fieldset class="seg" aria-label="סטטוס">${Object.entries(ST).map(([k,v])=>`<input type="radio" name="status" id="s-${k}" value="${k}" ${k===d.status?'checked':''}><label for="s-${k}">${v}</label>`).join('')}</fieldset>`,nw?'':`הגיעה ${new Date(d.created_at).toLocaleDateString('he-IL',{day:'numeric',month:'long'})}`)}
+ ${nw?'':box('פעולות',`<div class="quick"><button type="button" class="btn alt" data-do="wa">${ico('wa','ic')}וואטסאפ</button><button type="button" class="btn alt" data-do="call">${ico('tel')}להתקשר</button><button type="button" class="btn alt" data-do="gcal">${ico('cal')}ליומן</button></div>`)}
+ ${box('פרטי קשר',inp('name','שם האמא',d.name,'maxlength="80"')+inp('phone','טלפון',d.phone,'type="tel" dir="ltr" maxlength="20" style="text-align:right"')+sel('source','איך הגיעה',d.source,Object.entries(SRC),'w'))}
+ ${box('האירוע','<p class="note" id="clash" hidden></p>'+inp('child','שם הילדה',d.child,'maxlength="60"')+inp('age','גיל',d.age,'type="number" inputmode="numeric" min="1" max="99"')+inp('event_date','תאריך',d.event_date,'type="date"')+inp('event_time','שעה',d.event_time?.slice(0,5),'type="time"')+sel('girls','כמה בנות',d.girls,with_(GR,d.girls))+sel('craft','יצירה',d.craft,with_(CR,d.craft))+inp('place','איפה',d.place,'maxlength="120"','w'))}
+ ${box('הצעה ותשלום',sel('package_id','חבילה',d.package_id,[['',pk.length?'לא נבחרה':'עוד אין חבילות'],...pk.map(p=>[p.id,p.name+(p.price==null?'':', '+nis(p.price))])],'w')+inp('price','מחיר בשקלים',d.price==null?'':+d.price,'type="number" inputmode="decimal" min="0"')+inp('paid','כמה שולם',+d.paid||'','type="number" inputmode="decimal" min="0" placeholder="0"')+`<button type="button" class="btn alt w" data-do="quote">${ico('wa','ic')}לשלוח הצעה בוואטסאפ</button>`,'<span id="owe"></span>')}
+ ${box('מעקב והערות',inp('follow_up','לחזור אליה בתאריך',d.follow_up,'type="date"','w')+`<label class="w">הערות<textarea name="notes" maxlength="4000">${h(d.notes)}</textarea></label>`)}
  ${nw?'':'<button type="button" class="del" data-do="deal-del">למחוק את הליד</button>'}`,async v=>{const r=await api('deal',{...v,id:d.id||''});if(r){S.close();draw();toast(v.status==='booked'&&d.status!=='booked'?'איזה כיף, האירוע נכנס להזמנות':'נשמר')}});clash()};
 const newDeal=(o={})=>dealSheet({status:'new',source:'whatsapp',paid:0,name:'',phone:'',child:'',place:'',girls:'',craft:'',notes:'',...o},true);
-const clash=()=>{const n=$('clash');if(!n)return;const v=vals(),o=v.event_date&&D.deals.filter(x=>x.id!==cur.id&&x.status==='booked'&&x.event_date===v.event_date);n.hidden=!o?.length;if(o?.length)n.textContent='שימי לב, כבר יש אירוע בתאריך הזה: '+o.map(x=>(kid(x)||who(x))+(x.event_time?' בשעה '+x.event_time.slice(0,5):'')).join(', ')};
+const clash=()=>{const n=$('clash');if(!n)return;const v=vals(),w=v.price-v.paid;$('owe').textContent=v.price>0?(w>0?`נשאר לשלם ${nis(w)}`:'שולם הכול'):'';const o=v.event_date&&D.deals.filter(x=>x.id!==cur.id&&x.status==='booked'&&x.event_date===v.event_date);n.hidden=!o?.length;if(o?.length)n.textContent='שימי לב, כבר יש אירוע בתאריך הזה: '+o.map(x=>(kid(x)||who(x))+(x.event_time?' בשעה '+x.event_time.slice(0,5):'')).join(', ')};
 const quote=v=>{const p=pack(v.package_id),L=[`היי${v.name?' '+v.name:''} 💗`,v.child?`איזה כיף שחוגגים ל${v.child}! הנה ההצעה שלי:`:'הנה ההצעה שלי ליום ההולדת:',''];if(p){L.push(`*${p.name}*`);if(p.includes)L.push(p.includes);L.push('')}
  [['תאריך',v.event_date&&fmt(v.event_date)],['שעה',v.event_time],['איפה',v.place],['כמה בנות',v.girls],['יצירה',v.craft],['מחיר',nis(v.price)]].forEach(([k,x])=>x&&L.push(`${k}: ${x}`));L.push('','אשמח לשריין לכן את התאריך. ליטל');return L.join('\n')};
 const clientSheet=c=>{cur=c;const e=D.deals.filter(d=>d.client_id===c.id).sort((a,b)=>by(b,a));sheet(h(c.name||'לקוחה'),`${inp('name','שם',c.name,'maxlength="80"')}${inp('phone','טלפון',c.phone,'type="tel" dir="ltr" maxlength="20" style="text-align:right"')}<label class="w">הערות<textarea name="notes" maxlength="2000">${h(c.notes)}</textarea></label>
@@ -215,7 +210,7 @@ const settings=()=>sheet('החשבון שלי',`<input type="text" name="usernam
 
 S.addEventListener('submit',async e=>{e.preventDefault();const b=S.querySelector('.foot .btn');if(!onSave||b.disabled)return;b.disabled=true;await onSave(vals());b.disabled=false});
 S.addEventListener('input',clash);
-S.addEventListener('change',e=>{if(e.target.name==='package_id'){const p=pack(e.target.value),f=S.querySelector('[name=price]');if(p?.price!=null)f.value=+p.price}});
+S.addEventListener('change',e=>{if(e.target.name==='package_id'){const p=pack(e.target.value),f=S.querySelector('[name=price]');if(p?.price!=null)f.value=+p.price;clash()}});
 const go=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()};
 const DO={add:()=>newDeal(),settings,close,
  wa(){const v=vals();v.phone?go(wa(v.phone)):toast('חסר מספר טלפון')},call(){const v=vals();v.phone?location.href='tel:'+v.phone.replace(/[^\d+]/g,''):toast('חסר מספר טלפון')},
