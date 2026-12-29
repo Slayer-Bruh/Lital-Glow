@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://litalglow.com">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fee6ec">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Gveret+Levin&display=swap">
 <style>
 :root{color-scheme:light;--pink:#fee6ec;--satin:#f9c5d4;--white:#fffafb;--rose:#b34a5a;--ink:#6b2735}
 *{box-sizing:border-box;min-width:0}
@@ -68,9 +68,9 @@ img{display:block;height:auto}
 .hero{position:relative;overflow:hidden;min-height:max(46vw,min(100svh,900px));display:grid;place-items:center;text-align:center;isolation:isolate}
 .hero>img,.act{position:absolute;z-index:-1}
 .act img,.act canvas{display:block;width:100%;height:auto}.act canvas{position:absolute;inset:0;height:100%}
-.still{left:0;bottom:0;width:36vw}.lital{right:0;bottom:0;width:min(33vw,60svh)}
+.still{left:0;bottom:0;width:min(36vw,58svh)}.lital{right:0;bottom:0;width:min(33vw,52svh)}
 .hero .bow{left:0;top:0;width:17vw;transform:scaleX(-1)}
-.hero .arc{right:0;top:0;width:23vw;transform:scaleX(-1)}
+.hero .arc{right:0;top:0;width:min(23vw,37svh);transform:scaleX(-1)}
 .mid{width:min(36vw,520px);padding:32px 0 44px}
 .mid .logo{width:100%}
 .hero h1{font-size:clamp(30px,3.100vw,46px);margin-top:26px}
@@ -136,14 +136,37 @@ img{display:block;height:auto}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(#4a1624bf,#4a16244d 38%,#4a162400 56%)}
 .photo div{position:absolute;z-index:1;inset:0 0 auto;padding:clamp(56px,8vw,90px) 20px 0;text-align:center}
 .photo h2{color:#fff}.photo p{margin-top:14px;font-size:clamp(19px,2vw,23px)}
-.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:12px;background:var(--pink)}
-.gal div{border-radius:20px;overflow:hidden;aspect-ratio:4/5}
-.gal img{width:100%;height:100%;object-fit:cover}
-@media(max-width:800px){.gal{grid-template-columns:1fr 1fr;gap:10px;padding:10px}.gal div:first-child{grid-column:1/-1;aspect-ratio:1/1}.photo{height:78svh}}
+.board{position:relative;z-index:2;background:var(--pink)}
+.board::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff6f8,#fff0 60%)}
+.wall{position:relative;max-width:1180px;height:min(720px,61vw);margin:auto}
+.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rose);stroke-width:3.500;stroke-linecap:round}
+.print{position:absolute;left:var(--x);top:var(--y);width:var(--w);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;z-index:var(--z,1)}
+.print>span{display:block;position:relative;padding:4.500% 4.500% 0;background:#fffdfd;box-shadow:0 10px 24px -10px #6b273566;rotate:var(--r);transition:rotate .35s,scale .35s}
+.print img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.print em{display:block;padding:.35em 0 .45em;font:400 clamp(23px,2.200vw,30px)/1.1 "Gveret Levin",Fredoka,Arial,sans-serif;color:var(--rose)}
+.print>span::before{content:"";position:absolute;z-index:1;top:-13px;left:calc(50% - 42px);width:84px;height:26px;background:url(glitter.webp) center/110px;rotate:var(--tr,-4deg);opacity:.92;clip-path:polygon(0 0,4% 20%,0 40%,4% 60%,0 80%,4% 100%,96% 100%,100% 80%,96% 60%,100% 40%,96% 20%,100% 0)}
+.print .fx{position:absolute;z-index:2;width:30%;height:auto;aspect-ratio:1;right:-13%;bottom:-9%}
+.print:focus-visible{outline-offset:12px}
+@media(hover:hover){.print:hover{z-index:9}.print:hover>span{rotate:0deg;scale:1.060}}
+#big{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
+#big::backdrop{background:#4a1624e0}
+#big div{display:grid;place-items:center;align-content:center;gap:16px;width:100%;height:100%;cursor:zoom-out}
+#big img{max-width:min(92vw,620px);max-height:78svh;width:auto;border:12px solid #fffdfd;border-bottom-width:12px}
+#big p{color:#fff;font:400 34px/1 "Gveret Levin",Fredoka,Arial,sans-serif}
+#big button{position:absolute;top:16px;right:16px;width:50px;height:50px;border:0;border-radius:50%;background:#fffafb;color:var(--rose);font:500 26px/1 Fredoka,Arial,sans-serif;cursor:pointer}
+@media(max-width:800px){.wall{height:auto;aspect-ratio:390/1060}.print{left:var(--mx);top:var(--my);width:var(--mw)}.print em{font-size:22px}.print:first-of-type em{font-size:28px}.thread{display:none}.photo{height:78svh}}
 </style>
 <section id="party">
 <div class="photo"><img src="party.webp" width="1600" height="1200" alt="שולחן מעוצב על הדשא, כריות ורודות ואוהל טיפי לבן" loading="lazy"><div><h2>לא עוד הפעלה, יום הולדת שלם</h2><p>ככה זה נראה במציאות, מיום הצילום בפארק.</p></div></div>
-<div class="gal"><div><img src="g1.webp" width="960" height="1200" loading="lazy" alt="שולחן ערוך עם סלסלות ליצירה, תכלת וורוד"></div><div><img src="g2.webp" width="960" height="1200" loading="lazy" alt="אוהל טיפי לבן עם כריות ורודות"></div><div><img src="g3.webp" width="960" height="1200" loading="lazy" alt="כיסאות ורודים, מגבות וגיגיות לפינוק הרגליים"></div><div><img src="g4.webp" width="960" height="1200" loading="lazy" alt="עמדת מניקור עם מראות לב ולקים"></div><div><img src="g5.webp" width="960" height="1200" loading="lazy" alt="סלסלה ומסרקים שעוצבו ביד"></div></div>
+<div class="board"><div class="wall" id="wall">
+<svg class="thread" viewBox="0 0 1180 720" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-420 560C-160 420 20 700 250 640S480 560 590 690C500 600 470 560 510 530S585 540 590 575C600 535 640 505 672 530S690 610 590 690C760 640 860 700 1000 600S1300 420 1620 520"/></svg>
+<button type="button" class="print" style="--x:35%;--y:-9%;--w:30%;--r:-2deg;--z:4;--mx:13%;--my:-4%;--mw:74%;--tr:4deg"><span><img src="g1.webp" width="960" height="1200" loading="lazy" alt="שולחן ערוך עם סלסלות ליצירה, תכלת וורוד"><em>השולחן מחכה לבנות</em></span></button>
+<button type="button" class="print" style="--x:68.500%;--y:-6%;--w:22.500%;--r:5deg;--z:2;--mx:46.500%;--my:33.500%;--mw:50%;--tr:-5deg"><span><img src="g2.webp" width="960" height="1200" loading="lazy" alt="אוהל טיפי לבן עם כריות ורודות"><em>פינת האוהל</em></span></button>
+<button type="button" class="print" style="--x:8.500%;--y:-3%;--w:22.500%;--r:-6deg;--z:2;--mx:3%;--my:37.500%;--mw:50%;--tr:6deg"><span><img src="g3.webp" width="960" height="1200" loading="lazy" alt="כיסאות ורודים, מגבות וגיגיות לפינוק הרגליים"><em>ספא לרגליים</em></span></button>
+<button type="button" class="print" style="--x:15.500%;--y:47%;--w:21%;--r:4deg;--z:3;--mx:47%;--my:62.500%;--mw:50%;--tr:-3deg"><span><img src="g4.webp" width="960" height="1200" loading="lazy" alt="עמדת מניקור עם מראות לב ולקים"><em>מניקור ולקים</em><svg class="fx" aria-hidden="true"><use href="#clip"/></svg></span></button>
+<button type="button" class="print" style="--x:63%;--y:46%;--w:21%;--r:-4deg;--z:3;--mx:2%;--my:66.500%;--mw:50%;--tr:5deg"><span><img src="g5.webp" width="960" height="1200" loading="lazy" alt="סלסלה ומסרקים שעוצבו ביד"><em>מוכנות ליצור</em></span></button>
+</div></div>
+<dialog id="big" aria-label="תמונה מוגדלת"><div><img alt=""><p></p></div><button type="button" aria-label="סגירה">✕</button></dialog>
 </section>
 
 <style>
@@ -301,6 +324,7 @@ section{overflow-x:clip}
 .logo span{position:absolute;inset:0;-webkit-mask:url(logo.webp) center/100% 100%;mask:url(logo.webp) center/100% 100%;background:linear-gradient(105deg,#fff0 42%,#fffd 50%,#fff0 58%) 130% 0/260% 100% no-repeat;animation:shine 6s 1s ease-in-out infinite}
 @keyframes shine{0%{background-position:130% 0}38%,100%{background-position:-40% 0}}
 .hero>.bow{top:-6px}
+.act{z-index:-2}@media(max-width:800px){.stage{z-index:-2}}
 @media(min-width:801px){.hero>.bow{left:-1.200vw}}@media(max-width:800px){.hero>.bow{right:-2vw}}
 .hero .bow{transform-origin:50% 0}
 .ring{position:relative;background:none!important;animation:bob 6s ease-in-out infinite}
@@ -382,7 +406,7 @@ const add=(sel,kind,step=0,exit=true)=>q(sel).forEach((e,i)=>FX.push({e,k:kinds[
 add('.sec h2','up');add('.sec .line','zoom');
 add('.world .ring',i=>['right','up','up','left'][i%4]);q('.world .ring').forEach(e=>{const w=document.createElement('div');e.before(w);w.append(e);FX.find(f=>f.e===e).e=w});
 add('.world h3,.world p','up');
-add('.photo h2,.photo p','up');add('.gal div',i=>['up','right','left','tilt','tilt'][i],0,false);
+add('.photo h2,.photo p','up');
 add('.reel figure',i=>['right','tilt','left'][i],0,false);add('.more','up');
 add('.pouch','left');add('#gift .txt>p','up');add('#gift li','right',.1);
 add('#how li .h','spin',.1);add('#how li>div:last-child','up',.1);
@@ -390,7 +414,8 @@ add('#faq dl div',i=>i%2?'left':'right');add('#book h2+p','up',0,false);add('fie
 add('footer img','zoom',0,false);add('footer nav a','spin',.08,false);
 let vh=innerHeight,max=1;
 const top=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
-const measure=()=>{vh=innerHeight;max=Math.max(1,root.scrollHeight-vh);FX.forEach(f=>{f.t=top(f.e);f.h=f.e.offsetHeight});D.forEach(d=>d.t=top(d.e))};
+const wall=document.getElementById('wall'),PR=[...wall.querySelectorAll('.print')].map(e=>({e})),thread=wall.querySelector('path');
+const measure=()=>{const f=PR[0].e,cx=f.offsetLeft+f.offsetWidth/2,cy=f.offsetTop+f.offsetHeight/2;PR.forEach(o=>{o.dx=cx-o.e.offsetLeft-o.e.offsetWidth/2;o.dy=cy-o.e.offsetTop-o.e.offsetHeight/2});wall.t=top(wall);vh=innerHeight;max=Math.max(1,root.scrollHeight-vh);FX.forEach(f=>{f.t=top(f.e);f.h=f.e.offsetHeight});D.forEach(d=>d.t=top(d.e))};
 const D=q('.deco').map(e=>({e,v:+e.dataset.speed}));
 const photo=document.querySelector('.photo img'),arc=document.querySelector('.hero .arc'),bow=document.querySelector('.hero .bow'),mid=document.querySelector('.mid'),A=q('.act');
 let sy=scrollY,run=0,off=false;
@@ -405,6 +430,10 @@ const draw=()=>{
   if(!a&&!out){s.translate=s.rotate=s.scale=s.opacity='';return}
   s.translate=`${(a+out*.6)*x*m}px ${a*dy-out*46}px`;s.rotate=`${a*ro-out*ro*.6}deg`;s.scale=1-(1-sc)*a-.12*out;s.opacity=clamp(1-a*1.15,0,1)*(1-out*.85);
  });
+ // התמונות נפרשות מערימה אחת, וקו הלב מצויר מאחוריהן
+ const wp=on?(y+vh-wall.t)/vh:9;
+ PR.forEach((o,i)=>{const a=1-ease(clamp((wp-.18-i*.05)/.5,0,1));o.e.style.translate=a?`${o.dx*a}px ${o.dy*a}px`:'';o.e.style.rotate=a?`${(i-2)*9*a}deg`:''});
+ thread.style.strokeDasharray=1;thread.style.strokeDashoffset=1-clamp((wp-.35)/(.55+wall.offsetHeight/vh*.35),0,1);
  const h=on?clamp(y/hero.offsetHeight,0,1):0,w=innerWidth;
  A[0].style.translate=`${-h*w*.22}px ${h*40}px`;A[1].style.translate=`${h*w*.2}px ${h*40}px`;
  arc.style.translate=`0 ${-h*160}px`;bow.style.translate=`0 ${-h*190}px`;
@@ -483,6 +512,8 @@ A.forEach(x=>act(x).catch(()=>{}));
 // נגיעה בליטל: היא מחייכת ומנופפת במברשת
 A[1].addEventListener('pointerenter',()=>{happy=performance.now()+1800});A[1].addEventListener('click',()=>{happy=performance.now()+2200});
 
+{const big=document.getElementById('big');wall.addEventListener('click',e=>{const p=e.target.closest('.print');if(!p||!big.showModal)return;const i=p.querySelector('img'),b=big.querySelector('img');b.src=i.getAttribute('src');b.alt=i.alt;big.querySelector('p').textContent=p.querySelector('em').textContent;big.showModal()});
+big.addEventListener('click',()=>big.close())}
 // פיזור נצנצים כשבוחרים יצירה
 q('fieldset input').forEach(i=>i.addEventListener('change',()=>{if(calm.matches)return;const r=i.labels[0].querySelector('img').getBoundingClientRect();
  for(let n=0;n<9;n++){const s=new Image;s.src='star.webp';s.alt='';s.className='pop';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.append(s);
