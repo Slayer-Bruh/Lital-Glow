@@ -60,7 +60,7 @@ img{display:block;height:auto}
 </style>
 <header id="hd"><div class="wrap">
 <a href="#top" aria-label="ליטל Glow, לראש הדף"><img src="logo-small.webp" width="460" height="307" alt=""></a>
-<nav aria-label="ראשי"><a href="#parties">מה מקבלים</a><a href="#party">תמונות</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a></nav>
+<nav aria-label="ראשי"><a href="#parties">מה מקבלים</a><a href="#party">תמונות</a><a href="#about">נעים להכיר</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a></nav>
 <a class="btn" href="https://wa.me/972555653390?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%9C%D7%99%D7%95%D7%9D%20%D7%94%D7%95%D7%9C%D7%93%D7%AA"><svg aria-hidden="true"><use href="#wa"/></svg>לבדיקת תאריך פנוי</a>
 </div></header>
 
@@ -188,6 +188,30 @@ img{display:block;height:auto}
 <div class="reel" id="reel" tabindex="0" aria-label="סרטונים מההפעלות"></div>
 <p class="more"><a href="https://www.instagram.com/lital.glow/">עוד רגעים באינסטגרם</a></p>
 </div></section>
+
+<style>
+#about{position:relative;background:var(--white)}
+#about .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:clamp(36px,6vw,84px);align-items:center;max-width:1100px}
+.arch{position:relative;padding:10px;border-radius:999px 999px 30px 30px;background:url(glitter.webp) center/190px}
+.arch>div{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:5/8;border-radius:999px 999px 22px 22px;background:var(--pink)}
+.arch .act{inset:auto 0 0;width:100%;z-index:0}
+#about h2{text-align:start}
+#about p{margin-top:16px;max-width:36em}
+#about .end{margin-top:24px;font-weight:500;font-size:clamp(21px,2vw,25px);line-height:1.4;color:var(--rose);text-wrap:pretty}
+#about .sign{margin-top:18px;padding-inline-start:22px;font:400 46px/1 "Gveret Levin",Fredoka,Arial,sans-serif;color:var(--rose)}
+@media(max-width:800px){#about .wrap{grid-template-columns:1fr}.arch{width:min(74%,290px);margin:auto}#about h2{text-align:center}}
+</style>
+<section id="about" class="sec"><div class="wrap">
+<div class="arch"><div><div class="act" data-act="lital"><img src="lital.webp" width="910" height="1430" loading="lazy" alt="איור של ליטל"></div></div></div>
+<div class="story">
+<h2>נעים להכיר, אני ליטל 💗</h2>
+<p>אני מאמינה שכל ילדה היא עולם בפני עצמו. יש ילדות שמיד תופסות את מרכז הבמה, ויש כאלה שצריכות קצת יותר זמן, עידוד והזמנה להצטרף. חשוב לי לראות את כולן ולתת לכל אחת להרגיש שיש לה מקום.</p>
+<p>את הגישה הזאת למדתי גם דרך התנדבות בבית ספר לילדים עם מוגבלויות, והיא מלווה אותי גם בעבודה עם בני נוער.</p>
+<p>לצד החיבור שלי לעבודה עם אנשים, תמיד היה בי גם צד יצירתי. למדתי עיצוב אופנה ואיפור, ואני אוהבת ליצור, לשלב צבעים ובדים, להשקיע בפרטים הקטנים ולהוסיף לכל דבר טאץ׳ אישי ומיוחד. ✨</p>
+<p>את <bdi>Lital Glow</bdi> הקמתי מתוך הרצון לחבר בין שני העולמות האלה – ליצור חוויה נעימה, צבעונית ומיוחדת, שבה כל ילדה מרגישה שרואים אותה.</p>
+<p class="end">כי מבחינתי, יום הולדת מוצלח הוא לא רק יום שבו כלת השמחה מרגישה כוכבת, אלא יום שבו כל ילדה מרגישה מיוחדת ושייכת. 💕</p>
+<p class="sign" aria-hidden="true">ליטל</p>
+</div></div></section>
 
 <style>
 #gift{background:var(--pink);overflow:hidden}
@@ -395,7 +419,7 @@ const q=s=>[...document.querySelectorAll(s)],clamp=(v,a,b)=>Math.max(a,Math.min(
 q('#how li,footer nav a').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
 
 // נצנצים קטנים שמפוזרים בדף ונעים בקצב שונה מהגלילה
-[['parties','4%','12%',46,.10],['parties','93%','30%',34,-.14],['parties','8%','84%',30,-.10],['gift','96%','6%',40,.12],['gift','4%','70%',34,-.12],['gift','94%','82%',44,.10],['book','6%','14%',44,.12],['book','92%','38%',34,-.12],['book','5%','76%',36,.10]]
+[['parties','4%','12%',46,.10],['parties','93%','30%',34,-.14],['parties','8%','84%',30,-.10],['about','3%','8%',40,.10],['about','95%','86%',34,-.12],['gift','96%','6%',40,.12],['gift','4%','70%',34,-.12],['gift','94%','82%',44,.10],['book','6%','14%',44,.12],['book','92%','38%',34,-.12],['book','5%','76%',36,.10]]
  .forEach(([id,x,y,w,v],n)=>{const d=document.createElement('span');d.className='deco';d.dataset.speed=v;d.style.cssText=`left:${x};top:${y};--w:${w}px;--t:-${n*.7}s`;d.innerHTML='<img src="star.webp" width="120" height="130" alt="">';document.getElementById(id).append(d)});
 q('.pouch').forEach(p=>{const d=document.createElement('div');d.className='sw';d.style.cssText='position:absolute;inset:0';d.append(...p.childNodes);p.append(d)});
 
@@ -408,7 +432,7 @@ add('.world .ring',i=>['right','up','up','left'][i%4]);q('.world .ring').forEach
 add('.world h3,.world p','up');
 add('.photo h2,.photo p','up');
 add('.reel figure',i=>['right','tilt','left'][i],0,false);add('.more','up');
-add('.pouch','left');add('#gift .txt>p','up');add('#gift li','right',.1);
+add('.arch','right');add('#about p','up');add('.pouch','left');add('#gift .txt>p','up');add('#gift li','right',.1);
 add('#how li .h','spin',.1);add('#how li>div:last-child','up',.1);
 add('#faq dl div',i=>i%2?'left':'right');add('#book h2+p','up',0,false);add('fieldset label','spin',.1,false);add('label.f','up',.05,false);add('#book .full .btn','zoom',0,false);
 add('footer img','zoom',0,false);add('footer nav a','spin',.08,false);
@@ -490,6 +514,7 @@ const act=async box=>{
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.viewport(0,0,W,H)}
   g.uniform1f(uT,t);g.uniform1f(uB,b);g.uniform1f(uW,wave);g.uniform1f(uG,joy);g.drawArrays(g.TRIANGLE_STRIP,0,4);im.style.visibility='hidden'}};
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();im.style.visibility='';cv.remove();actors.splice(actors.indexOf(o),1)});
+ new IntersectionObserver(es=>{o.vis=es[0].isIntersecting;wake()}).observe(box);
  actors.push(o);wake()};
 
 const dust=document.getElementById('dust'),c2=dust.getContext('2d');let W,H,P=[],vis=true,last=0,next=2.4,happy=0;
@@ -503,14 +528,14 @@ const frame=ms=>{raf=0;const t=ms/1000,dt=Math.min(t-last,.05);last=t;
  if(t>next+.22)next=t+2.6+Math.random()*2.6;const z=t-next,b=z>0?clamp(Math.min(z/.04,(.2-z)/.05),0,1):0;
  const cyc=(t%9)/9,smile=clamp(Math.sin((cyc-.25)*6.283)*1.6,0,1);joy+=((ms<happy?1.25:smile)-joy)*.07;wave+=((ms<happy?1:0)-wave)*.08;
  bow.style.rotate=Math.sin(t*.9)*1.3+'deg';
- for(const o of[...actors])o.draw(t,b);
+ for(const o of[...actors])if(o.vis)o.draw(t,b);
  wake()};
-const wake=()=>{if(calm.matches){for(const o of actors)o.draw(0,0);c2.clearRect(0,0,W||0,H||0);return}if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(frame)};
+const wake=()=>{if(calm.matches){for(const o of actors)o.draw(0,0);c2.clearRect(0,0,W||0,H||0);return}if(!raf&&(vis||actors.some(o=>o.vis))&&!document.hidden)raf=requestAnimationFrame(frame)};
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;wake()}).observe(hero);document.addEventListener('visibilitychange',wake);
 new ResizeObserver(()=>{if(hero.clientWidth!==W||Math.abs(hero.clientHeight-H)>80)size()}).observe(hero);
 A.forEach(x=>act(x).catch(()=>{}));
 // נגיעה בליטל: היא מחייכת ומנופפת במברשת
-A[1].addEventListener('pointerenter',()=>{happy=performance.now()+1800});A[1].addEventListener('click',()=>{happy=performance.now()+2200});
+[A[1],A[2]].forEach(a=>{a.addEventListener('pointerenter',()=>{happy=performance.now()+1800});a.addEventListener('click',()=>{happy=performance.now()+2200})});
 
 {const big=document.getElementById('big');wall.addEventListener('click',e=>{const p=e.target.closest('.print');if(!p||!big.showModal)return;const i=p.querySelector('img'),b=big.querySelector('img');b.src=i.getAttribute('src');b.alt=i.alt;big.querySelector('p').textContent=p.querySelector('em').textContent;big.showModal()});
 big.addEventListener('click',()=>big.close())}
