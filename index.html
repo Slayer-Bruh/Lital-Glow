@@ -313,12 +313,16 @@ label.f select{background-image:linear-gradient(45deg,transparent 50%,#b34a5a 50
 <input type="radio" name="w" id="c2" value="תיק מעוצב"><label for="c2"><img src="i-bag.webp" width="300" height="300" alt="">תיק מעוצב</label>
 <input type="radio" name="w" id="c3" value="מחזיק מפתחות / צמיד בנדנה"><label for="c3"><img src="i-key.webp" width="300" height="300" alt="">מחזיק מפתחות / צמיד בנדנה</label>
 <p>במחזיק מפתחות / צמיד בנדנה, כל ילדה מחליטה באירוע מה היא מכינה.</p></fieldset>
+<label class="f">השם שלך<input id="mom" maxlength="80" autocomplete="name"></label>
+<label class="f">הטלפון שלך<input id="tel" type="tel" maxlength="20" autocomplete="tel" dir="ltr" style="text-align:right"></label>
 <label class="f">שם הילדה<input id="girl" maxlength="18" autocomplete="off"></label>
 <label class="f">בת כמה תהיה?<input id="age" type="number" inputmode="numeric" min="1" max="18"></label>
 <label class="f">תאריך רצוי<input id="day" type="date"></label>
 <label class="f">כמה בנות?<select id="many"><option value="">לבחירה</option><option>עד 10</option><option value="11–12">&#8294;11–12&#8297;</option><option value="יותר מ־12">יותר? דברי איתי</option></select></label>
 <label class="f full">איפה חוגגות?<input id="town" maxlength="30" autocomplete="address-level2"></label>
+<input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="full"><a class="btn" id="go" href="https://wa.me/972555653390"><svg aria-hidden="true"><use href="#wa"/></svg>לבדיקת תאריך פנוי</a>
+<p>הפרטים נשמרים אצל ליטל ומשמשים רק לתיאום יום ההולדת.</p>
 <p>מעדיפה לדבר? <a href="tel:+972555653390" dir="ltr">055-565-3390</a></p></div>
 </form>
 </div>
@@ -402,10 +406,16 @@ $('reel').innerHTML=VIDEOS.map(v=>`<figure><div class="clip"><video src="${v.src
 const upd=()=>{
  const w=document.querySelector('[name=w]:checked')?.value||'',n=$('girl').value.trim(),a=$('age').value,d=$('day').value,m=$('many').value,t=$('town').value.trim();
  const date=d?d.split('-').reverse().map(Number).join('.'):'';
- const msg=['היי ליטל, אשמח לפרטים על הפעלה ליום הולדת',`יצירה: ${w||'עוד לא החלטנו'}`,n&&`שם הילדה: ${n}`,a&&`גיל: ${a}`,date&&`תאריך: ${date}`,m&&`כמה בנות: ${m}`,t&&`איפה: ${t}`].filter(Boolean).join('\n');
+ const mom=$('mom').value.trim();
+ const msg=[`היי ליטל${mom?`, אני ${mom}`:''}, אשמח לפרטים על הפעלה ליום הולדת`,`יצירה: ${w||'עוד לא החלטנו'}`,n&&`שם הילדה: ${n}`,a&&`גיל: ${a}`,date&&`תאריך: ${date}`,m&&`כמה בנות: ${m}`,t&&`איפה: ${t}`].filter(Boolean).join('\n');
  $('go').href='https://wa.me/972555653390?text='+encodeURIComponent(msg);
 };
 $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
+// בלחיצה על השליחה הפרטים נפתחים גם כליד באפליקציה של ליטל
+const ref=self.crypto?.randomUUID?.();
+$('go').addEventListener('click',()=>{const g=i=>$(i).value.trim(),p={ref,name:g('mom'),phone:g('tel'),child:g('girl'),age:g('age'),date:g('day'),girls:g('many'),craft:document.querySelector('[name=w]:checked')?.value||'',place:g('town'),website:g('website')};
+ if(!(p.name||p.phone||p.child||p.date))return;
+ fetch('https://bmicoqbvxcwmijcrhjmt.supabase.co/rest/v1/rpc/glow_lead',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_2pvYTaN7oW1SomeVl9r5Lw_lnKCBZFE'},body:JSON.stringify({p})}).catch(()=>{})});
 $('f').addEventListener('submit',e=>{e.preventDefault();$('go').click()});
 const now=new Date();$('day').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 upd();
