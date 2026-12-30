@@ -196,8 +196,11 @@ html:has(#menu[open]){overflow:hidden}
 #videos{background:var(--rose);color:#fff}
 #videos h2,#videos .line{color:#fff}
 #videos :focus-visible{outline-color:#fff}
-.reel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(32px,5vw,52px);padding:4px max(4px,calc(50% - 460px));scrollbar-width:none}
-.reel figure{flex:1 0 min(70vw,250px);scroll-snap-align:center;margin:0}
+/* בטלפון הפס יוצא עד קצות המסך, והסרטון הפעיל תמיד במרכז */
+.reel{--w:min(72vw,290px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(28px,4.500vw,48px) calc(-1*clamp(20px,4vw,48px)) 0;padding:4px calc(50% - var(--w)/2);scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 var(--w);scroll-snap-align:center;margin:0}
+@media(min-width:900px){.reel{gap:22px;max-width:920px;margin-inline:auto;padding-inline:0;overflow:visible}.reel figure{flex:1}}
 .clip{position:relative;padding:7px;border-radius:26px;background:url(glitter.webp) center/180px}
 .clip video{display:block;width:100%;aspect-ratio:9/16;border-radius:19px;object-fit:cover;background:var(--pink);cursor:pointer}
 .clip button{position:absolute;inset:auto auto 18px 18px;width:48px;height:48px;border:0;padding:0;border-radius:50%;background:#fffafbe6;color:var(--rose);cursor:pointer;display:grid;place-items:center}
@@ -487,7 +490,7 @@ add('.sec h2','up');add('.sec .line','zoom');
 add('.world .ring',i=>['right','up','up','left'][i%4]);q('.world .ring').forEach(e=>{const w=document.createElement('div');e.before(w);w.append(e);FX.find(f=>f.e===e).e=w});
 add('.world h3,.world p','up');
 add('.photo h2,.photo p','up');
-add('.reel figure',i=>['right','tilt','left'][i],0,false);add('.more','up');
+if(innerWidth<900)add('.reel','up',0,false);else add('.reel figure',i=>['right','tilt','left'][i],0,false);add('.more','up');
 add('.arch','right');add('#about p','up');add('.pouch','left');add('#gift .txt>p','up');add('#gift li','right',.1);
 add('#how li .h','spin',.1);add('#how li>div:last-child','up',.1);
 add('#faq dl div',i=>i%2?'left':'right');add('#book h2+p','up',0,false);add('fieldset label','spin',.1,false);add('label.f','up',.05,false);add('#book .full .btn','zoom',0,false);
