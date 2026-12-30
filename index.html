@@ -15,7 +15,7 @@
 <style>
 :root{color-scheme:light;--pink:#fee6ec;--satin:#f9c5d4;--white:#fffafb;--rose:#b34a5a;--ink:#6b2735}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:73px}
 body{margin:0;background:var(--pink);color:var(--ink);font:400 18px/1.6 Fredoka,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:500;line-height:1.12;color:var(--rose);text-wrap:balance}
@@ -48,21 +48,44 @@ img{display:block;height:auto}
 </svg>
 
 <style>
-#hd{position:fixed;inset:0 0 auto;z-index:5;background:var(--white);box-shadow:0 2px 18px #b34a5a2e;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}
-#hd.on{transform:none;visibility:visible}
+#hd{position:fixed;inset:0 0 auto;z-index:5;transition:background .25s,box-shadow .25s}
+#hd.on{background:var(--white);box-shadow:0 2px 18px #b34a5a2e}
+#hd .home,#hd .btn{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#hd.on .home,#hd.on .btn{opacity:1;visibility:visible}
 #hd .wrap{display:flex;align-items:center;gap:30px;height:74px}
 #hd img{height:62px;width:auto}
-#hd nav{display:flex;gap:28px;margin-inline-start:auto}
-#hd nav a{text-decoration:none;font-weight:500;padding:10px 0}
-#hd nav a:hover{text-decoration:underline}
-#hd .btn{min-height:46px;padding:8px 24px;font-size:17px}
-@media(max-width:800px){#hd nav{display:none}#hd .btn{margin-inline-start:auto}}
+#hd nav{display:flex;gap:26px;margin-inline:auto}
+#hd nav a{position:relative;text-decoration:none;font-weight:500;padding:10px 0;white-space:nowrap}
+#hd nav a::after{content:"";position:absolute;inset:auto 0 4px;height:3px;border-radius:3px;background:var(--rose);transform:scaleX(0);transition:transform .25s}
+#hd nav a:hover::after,#hd nav a[aria-current]::after{transform:none}#hd nav a[aria-current]{color:var(--rose)}
+#hd .btn{min-height:46px;padding:8px 24px;font-size:17px;white-space:nowrap}
+.ham{display:none;place-items:center;width:46px;height:46px;flex:none;padding:0;border:0;border-radius:50%;background:var(--white);color:var(--rose);cursor:pointer}
+.ham svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round}
+#hd.on .ham{background:var(--pink)}
+#menu{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--pink);color:var(--ink);overflow-y:auto}
+#menu[open]{animation:menu .25s ease-out}@keyframes menu{from{opacity:0;transform:translateY(-24px)}}
+#menu>div{min-height:100%;box-sizing:border-box;padding:14px clamp(20px,4vw,48px) 32px;display:flex;flex-direction:column;align-items:center;gap:22px}
+#menu .ham{display:grid;align-self:flex-end}
+#menu .main{display:grid;margin-block:auto;text-align:center}
+#menu .main a{padding:9px 20px;font-size:27px;font-weight:500;text-decoration:none}#menu .main a[aria-current]{color:var(--rose)}
+#menu .btn{width:min(100%,340px)}
+#menu .net{display:flex;gap:14px}#menu .net a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--white)}#menu .net svg{width:24px;height:24px;fill:var(--rose)}
+html:has(#menu[open]){overflow:hidden}
+@media(max-width:1060px){#hd nav{display:none}#hd .btn{margin-inline-start:auto}#hd .wrap{gap:12px}.ham{display:grid}}
+@media(max-width:420px){#hd .btn{padding:8px 16px;font-size:16px;gap:7px}}
 </style>
 <header id="hd"><div class="wrap">
-<a href="#top" aria-label="ליטל Glow, לראש הדף"><img src="logo-small.webp" width="460" height="307" alt=""></a>
-<nav aria-label="ראשי"><a href="#parties">מה מקבלים</a><a href="#party">תמונות</a><a href="#about">נעים להכיר</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a></nav>
+<a class="home" href="#top" aria-label="ליטל Glow, לראש הדף"><img src="logo-small.webp" width="460" height="307" alt=""></a>
+<nav aria-label="ראשי"><a href="#parties">מה מקבלים</a><a href="#party">תמונות</a><a href="#about">נעים להכיר</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a><a href="#book">להשאיר פרטים</a></nav>
 <a class="btn" href="https://wa.me/972555653390?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%9C%D7%99%D7%95%D7%9D%20%D7%94%D7%95%D7%9C%D7%93%D7%AA"><svg aria-hidden="true"><use href="#wa"/></svg>לבדיקת תאריך פנוי</a>
+<button class="ham" id="ham" type="button" aria-label="תפריט" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
+<dialog id="menu" aria-label="תפריט"><div>
+<button class="ham" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav class="main" aria-label="תפריט"><a href="#parties">מה מקבלים</a><a href="#party">תמונות</a><a href="#videos">סרטונים</a><a href="#about">נעים להכיר</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a></nav>
+<a class="btn" href="#book">להשאיר פרטים</a>
+<nav class="net" aria-label="רשתות"><a href="https://wa.me/972555653390" aria-label="וואטסאפ" title="וואטסאפ"><svg aria-hidden="true"><use href="#wa"/></svg></a><a href="https://www.instagram.com/lital.glow/" aria-label="אינסטגרם" title="אינסטגרם"><svg aria-hidden="true"><use href="#ig"/></svg></a><a href="https://www.tiktok.com/@lital.glow" aria-label="טיקטוק" title="טיקטוק"><svg aria-hidden="true"><use href="#tt"/></svg></a><a href="https://www.facebook.com/LitGolan" aria-label="פייסבוק" title="פייסבוק"><svg aria-hidden="true"><use href="#fb"/></svg></a></nav>
+</div></dialog>
 
 <style>
 .hero{position:relative;overflow:hidden;min-height:max(46vw,min(100svh,900px));display:grid;place-items:center;text-align:center;isolation:isolate}
@@ -191,18 +214,18 @@ img{display:block;height:auto}
 
 <style>
 #about{position:relative;background:var(--white)}
-#about .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:clamp(36px,6vw,84px);align-items:center;max-width:1100px}
+#about .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,6vw,84px);align-items:center;max-width:1100px}
 .arch{position:relative;padding:10px;border-radius:999px 999px 30px 30px;background:url(glitter.webp) center/190px}
-.arch>div{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:5/8;border-radius:999px 999px 22px 22px;background:var(--pink)}
-.arch .act{inset:auto 0 0;width:100%;z-index:0}
+.arch>div{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;background:var(--pink)}
+.arch img{width:100%;height:100%;object-fit:cover}
 #about h2{text-align:start}
 #about p{margin-top:16px;max-width:36em}
 #about .end{margin-top:24px;font-weight:500;font-size:clamp(21px,2vw,25px);line-height:1.4;color:var(--rose);text-wrap:pretty}
 #about .sign{margin-top:18px;padding-inline-start:22px;font:400 46px/1 "Gveret Levin",Fredoka,Arial,sans-serif;color:var(--rose)}
-@media(max-width:800px){#about .wrap{grid-template-columns:1fr}.arch{width:min(74%,290px);margin:auto}#about h2{text-align:center}}
+@media(max-width:800px){#about .wrap{grid-template-columns:1fr}.arch{width:min(88%,340px);margin:auto}#about h2{text-align:center}}
 </style>
 <section id="about" class="sec"><div class="wrap">
-<div class="arch"><div><div class="act" data-act="lital"><img src="lital.webp" width="910" height="1430" loading="lazy" alt="איור של ליטל"></div></div></div>
+<div class="arch"><div><img src="me.webp" width="880" height="1100" loading="lazy" alt="ליטל, מחייכת, עם שיער ארוך ומתולתל"></div></div>
 <div class="story">
 <h2>נעים להכיר, אני ליטל 💗</h2>
 <p>אני מאמינה שכל ילדה היא עולם בפני עצמו. יש ילדות שמיד תופסות את מרכז הבמה, ויש כאלה שצריכות קצת יותר זמן, עידוד והזמנה להצטרף. חשוב לי לראות את כולן ולתת לכל אחת להרגיש שיש לה מקום.</p>
@@ -440,6 +463,9 @@ $('fix').addEventListener('click',()=>{$('done').hidden=true;$('f').hidden=false
 const now=new Date();$('day').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 upd();
 const io=new IntersectionObserver(es=>$('hd').classList.toggle('on',!es[0].isIntersecting));io.observe($('hero'));
+// תפריט, וסימון החלק שבו נמצאים
+$('ham').onclick=()=>$('menu').showModal();$('menu').addEventListener('click',e=>{if(e.target.closest('a,button'))$('menu').close()});
+const at=new IntersectionObserver(es=>es.forEach(e=>document.querySelectorAll(`#hd nav a[href="#${e.target.id}"],#menu .main a[href="#${e.target.id}"]`).forEach(a=>e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))),{rootMargin:'-45% 0px -54%'});document.querySelectorAll('section[id]').forEach(e=>at.observe(e));
 }
 
 // ---------- תנועה. כבויה למי שביקשה פחות תנועה במכשיר ----------
@@ -565,7 +591,7 @@ new IntersectionObserver(es=>{vis=es[0].isIntersecting;wake()}).observe(hero);do
 new ResizeObserver(()=>{if(hero.clientWidth!==W||Math.abs(hero.clientHeight-H)>80)size()}).observe(hero);
 A.forEach(x=>act(x).catch(()=>{}));
 // נגיעה בליטל: היא מחייכת ומנופפת במברשת
-[A[1],A[2]].forEach(a=>{a.addEventListener('pointerenter',()=>{happy=performance.now()+1800});a.addEventListener('click',()=>{happy=performance.now()+2200})});
+[A[1]].forEach(a=>{a.addEventListener('pointerenter',()=>{happy=performance.now()+1800});a.addEventListener('click',()=>{happy=performance.now()+2200})});
 
 {const big=document.getElementById('big');wall.addEventListener('click',e=>{const p=e.target.closest('.print');if(!p||!big.showModal)return;const i=p.querySelector('img'),b=big.querySelector('img');b.src=i.getAttribute('src');b.alt=i.alt;big.querySelector('p').textContent=p.querySelector('em').textContent;big.showModal()});
 big.addEventListener('click',()=>big.close())}
