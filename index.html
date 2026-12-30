@@ -157,14 +157,14 @@ html:has(#menu[open]){overflow:hidden}
 <style>
 #party{position:relative;color:#fff;overflow:clip;isolation:isolate}
 .photo{position:relative;height:min(86svh,760px);min-height:480px;overflow:hidden}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 100%;transform-origin:70% 80%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform-origin:70% 80%}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(#4a1624bf,#4a16244d 38%,#4a162400 56%)}
 .photo div{position:absolute;z-index:1;inset:0 0 auto;padding:clamp(56px,8vw,90px) 20px 0;text-align:center}
 .photo h2{color:#fff}.photo p{margin-top:14px;font-size:clamp(19px,2vw,23px)}
 .board{position:relative;z-index:2;background:var(--pink)}
 .board::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff6f8,#fff0 60%)}
-.wall{position:relative;max-width:1180px;height:min(720px,61vw);margin:auto}
-.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rose);stroke-width:3.500;stroke-linecap:round}
+.wall{position:relative;max-width:1180px;height:min(1120px,94.900vw);margin:auto}
+.thread{position:absolute;inset:0;width:100%;height:64.300%;overflow:visible;fill:none;stroke:var(--rose);stroke-width:3.500;stroke-linecap:round}
 .print{position:absolute;left:var(--x);top:var(--y);width:var(--w);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;z-index:var(--z,1)}
 .print>span{display:block;position:relative;padding:4.500% 4.500% 0;background:#fffdfd;box-shadow:0 10px 24px -10px #6b273566;rotate:var(--r);transition:rotate .35s,scale .35s}
 .print img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -179,17 +179,20 @@ html:has(#menu[open]){overflow:hidden}
 #big img{max-width:min(92vw,620px);max-height:78svh;width:auto;border:12px solid #fffdfd;border-bottom-width:12px}
 #big p{color:#fff;font:400 34px/1 "Gveret Levin",Fredoka,Arial,sans-serif}
 #big button{position:absolute;top:16px;right:16px;width:50px;height:50px;border:0;border-radius:50%;background:#fffafb;color:var(--rose);font:500 26px/1 Fredoka,Arial,sans-serif;cursor:pointer}
-@media(max-width:800px){.wall{height:auto;aspect-ratio:390/1060}.print{left:var(--mx);top:var(--my);width:var(--mw)}.print em{font-size:22px}.print:first-of-type em{font-size:28px}.thread{display:none}.photo{height:78svh}}
+@media(max-width:800px){.wall{height:auto;aspect-ratio:390/1690}.photo img{object-position:60% 100%}.print{left:var(--mx);top:var(--my);width:var(--mw)}.print em{font-size:22px}.print:first-of-type em{font-size:28px}.thread{display:none}.photo{height:78svh}}
 </style>
 <section id="party">
-<div class="photo"><img src="party.webp" width="1600" height="1200" alt="שולחן מעוצב על הדשא, כריות ורודות ואוהל טיפי לבן" loading="lazy"><div><h2>לא עוד הפעלה, יום הולדת שלם</h2><p>ככה זה נראה במציאות, מיום הצילום בפארק.</p></div></div>
+<div class="photo"><picture><source media="(max-width:800px)" srcset="party-m.webp" width="1080" height="1619"><img src="party.webp" width="1600" height="1067" alt="שולחן מעוצב על הדשא, כריות ורודות ואוהל טיפי לבן" loading="lazy"></picture><div><h2>לא עוד הפעלה, יום הולדת שלם</h2><p>ככה זה נראה במציאות, מיום הצילום בפארק.</p></div></div>
 <div class="board"><div class="wall" id="wall">
 <svg class="thread" viewBox="0 0 1180 720" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-420 560C-160 420 20 700 250 640S480 560 590 690C500 600 470 560 510 530S585 540 590 575C600 535 640 505 672 530S690 610 590 690C760 640 860 700 1000 600S1300 420 1620 520"/></svg>
-<button type="button" class="print" style="--x:35%;--y:-9%;--w:30%;--r:-2deg;--z:4;--mx:13%;--my:-4%;--mw:74%;--tr:4deg"><span><img src="g1.webp" width="960" height="1200" loading="lazy" alt="שולחן ערוך עם סלסלות ליצירה, תכלת וורוד"><em>השולחן מחכה לבנות</em></span></button>
-<button type="button" class="print" style="--x:68.500%;--y:-6%;--w:22.500%;--r:5deg;--z:2;--mx:46.500%;--my:33.500%;--mw:50%;--tr:-5deg"><span><img src="g2.webp" width="960" height="1200" loading="lazy" alt="אוהל טיפי לבן עם כריות ורודות"><em>פינת האוהל</em></span></button>
-<button type="button" class="print" style="--x:8.500%;--y:-3%;--w:22.500%;--r:-6deg;--z:2;--mx:3%;--my:37.500%;--mw:50%;--tr:6deg"><span><img src="g3.webp" width="960" height="1200" loading="lazy" alt="כיסאות ורודים, מגבות וגיגיות לפינוק הרגליים"><em>ספא לרגליים</em></span></button>
-<button type="button" class="print" style="--x:15.500%;--y:47%;--w:21%;--r:4deg;--z:3;--mx:47%;--my:62.500%;--mw:50%;--tr:-3deg"><span><img src="g4.webp" width="960" height="1200" loading="lazy" alt="עמדת מניקור עם מראות לב ולקים"><em>מניקור ולקים</em><svg class="fx" aria-hidden="true"><use href="#clip"/></svg></span></button>
-<button type="button" class="print" style="--x:63%;--y:46%;--w:21%;--r:-4deg;--z:3;--mx:2%;--my:66.500%;--mw:50%;--tr:5deg"><span><img src="g5.webp" width="960" height="1200" loading="lazy" alt="סלסלה ומסרקים שעוצבו ביד"><em>מוכנות ליצור</em></span></button>
+<button type="button" class="print" style="--x:35%;--y:-5.36%;--w:30%;--r:-2deg;--z:4;--mx:13%;--my:-2.49%;--mw:74%;--tr:4deg"><span><img src="p1.webp" width="960" height="1200" loading="lazy" alt="שולחן ערוך עם סלסלות קש, כרטיסי שם ומנורות קטנות"><em>השולחן מחכה לבנות</em></span></button>
+<button type="button" class="print" style="--x:68.5%;--y:-3.84%;--w:22.5%;--r:5deg;--z:2;--mx:46.5%;--my:21.01%;--mw:50%;--tr:-5deg"><span><img src="p2.webp" width="960" height="1200" loading="lazy" alt="אוהל טיפי לבן ליד השולחן, וכריות ורודות על הדשא"><em>פינת האוהל</em></span></button>
+<button type="button" class="print" style="--x:8.5%;--y:-1.96%;--w:22.5%;--r:-6deg;--z:2;--mx:3%;--my:23.49%;--mw:50%;--tr:6deg"><span><img src="p3.webp" width="960" height="1200" loading="lazy" alt="כיסאות ורודים עם חלוקי סאטן, מגבות וגיגיות"><em>ספא לרגליים</em></span></button>
+<button type="button" class="print" style="--x:15.5%;--y:30.18%;--w:21%;--r:4deg;--z:3;--mx:47%;--my:39.17%;--mw:50%;--tr:-3deg"><span><img src="p4.webp" width="960" height="1200" loading="lazy" alt="מראות לב מוזהבות, לקים ופרחים ורודים"><em>מניקור ולקים</em><svg class="fx" aria-hidden="true"><use href="#clip"/></svg></span></button>
+<button type="button" class="print" style="--x:63%;--y:29.55%;--w:21%;--r:-4deg;--z:3;--mx:2%;--my:41.72%;--mw:50%;--tr:5deg"><span><img src="g5.webp" width="960" height="1200" loading="lazy" alt="סלסלה ומסרקים שעוצבו ביד"><em>מוכנות ליצור</em></span></button>
+<button type="button" class="print" style="--x:4.5%;--y:63.21%;--w:22.5%;--r:-4deg;--z:2;--mx:47%;--my:56.92%;--mw:50%;--tr:4deg"><span><img src="p6.webp" width="960" height="1200" loading="lazy" alt="עגלה שקופה עם מברשות, לקים ונצנצים"><em>עגלת הגלאם</em></span></button>
+<button type="button" class="print" style="--x:73%;--y:62.50%;--w:22.5%;--r:4deg;--z:2;--mx:3%;--my:59.88%;--mw:50%;--tr:-4deg"><span><img src="p7.webp" width="960" height="1200" loading="lazy" alt="כיסא עם חלוק סאטן ועליו הכיתוב Birthday Princess"><em>לכלת השמחה</em></span></button>
+<button type="button" class="print" style="--x:37.5%;--y:62.50%;--w:25%;--r:2deg;--z:3;--mx:13%;--my:76.92%;--mw:74%;--tr:-3deg"><span><img src="p8.webp" width="960" height="1200" loading="lazy" alt="שולחן ארוך על הדשא, אוהל לבן ובוגנוויליה פורחת"><em>מקום לכל אחת</em></span></button>
 </div></div>
 <dialog id="big" aria-label="תמונה מוגדלת"><div><img alt=""><p></p></div><button type="button" aria-label="סגירה">✕</button></dialog>
 </section>
