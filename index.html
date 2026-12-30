@@ -161,38 +161,34 @@ html:has(#menu[open]){overflow:hidden}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(#4a1624bf,#4a16244d 38%,#4a162400 56%)}
 .photo div{position:absolute;z-index:1;inset:0 0 auto;padding:clamp(56px,8vw,90px) 20px 0;text-align:center}
 .photo h2{color:#fff}.photo p{margin-top:14px;font-size:clamp(19px,2vw,23px)}
-.board{position:relative;z-index:2;background:var(--pink)}
-.board::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff6f8,#fff0 60%)}
-.wall{position:relative;max-width:1180px;height:min(1120px,94.900vw);margin:auto}
-.thread{position:absolute;inset:0;width:100%;height:64.300%;overflow:visible;fill:none;stroke:var(--rose);stroke-width:3.500;stroke-linecap:round}
-.print{position:absolute;left:var(--x);top:var(--y);width:var(--w);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;z-index:var(--z,1)}
-.print>span{display:block;position:relative;padding:4.500% 4.500% 0;background:#fffdfd;box-shadow:0 10px 24px -10px #6b273566;rotate:var(--r);transition:rotate .35s,scale .35s}
-.print img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.print em{display:block;padding:.35em 0 .45em;font:400 clamp(23px,2.200vw,30px)/1.1 "Gveret Levin",Fredoka,Arial,sans-serif;color:var(--rose)}
-.print>span::before{content:"";position:absolute;z-index:1;top:-13px;left:calc(50% - 42px);width:84px;height:26px;background:url(glitter.webp) center/110px;rotate:var(--tr,-4deg);opacity:.92;clip-path:polygon(0 0,4% 20%,0 40%,4% 60%,0 80%,4% 100%,96% 100%,100% 80%,96% 60%,100% 40%,96% 20%,100% 0)}
-.print .fx{position:absolute;z-index:2;width:30%;height:auto;aspect-ratio:1;right:-13%;bottom:-9%}
-.print:focus-visible{outline-offset:12px}
-@media(hover:hover){.print:hover{z-index:9}.print:hover>span{rotate:0deg;scale:1.060}}
+.board{background:var(--pink);padding:clamp(36px,5vw,72px) clamp(16px,4vw,48px) clamp(52px,6vw,88px)}
+.wall{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.200vw,30px)}
+.print{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in}
+.print>span{display:block;padding:9px 9px 0;border-radius:4px;background:#fffdfd;box-shadow:0 3px 10px #6b27351f;rotate:-1.200deg;transition:rotate .25s}
+.print:nth-child(4n+2)>span,.print:nth-child(4n+3)>span{rotate:1.200deg}
+.print img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.print em{display:block;padding:.3em 0 .4em;font:400 clamp(21px,2vw,27px)/1.1 "Gveret Levin",Fredoka,Arial,sans-serif;color:var(--rose)}
+.print:focus-visible{outline-offset:8px}
+@media(hover:hover){.print:hover>span{rotate:0deg}}
 #big{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
 #big::backdrop{background:#4a1624e0}
 #big div{display:grid;place-items:center;align-content:center;gap:16px;width:100%;height:100%;cursor:zoom-out}
 #big img{max-width:min(92vw,620px);max-height:78svh;width:auto;border:12px solid #fffdfd;border-bottom-width:12px}
 #big p{color:#fff;font:400 34px/1 "Gveret Levin",Fredoka,Arial,sans-serif}
 #big button{position:absolute;top:16px;right:16px;width:50px;height:50px;border:0;border-radius:50%;background:#fffafb;color:var(--rose);font:500 26px/1 Fredoka,Arial,sans-serif;cursor:pointer}
-@media(max-width:800px){.wall{height:auto;aspect-ratio:390/1690}.photo img{object-position:60% 100%}.print{left:var(--mx);top:var(--my);width:var(--mw)}.print em{font-size:22px}.print:first-of-type em{font-size:28px}.thread{display:none}.photo{height:78svh}}
+@media(max-width:800px){.wall{grid-template-columns:1fr 1fr;gap:18px 14px}.print>span{padding:7px 7px 0}.photo{height:78svh}.photo img{object-position:60% 100%}}
 </style>
 <section id="party">
 <div class="photo"><picture><source media="(max-width:800px)" srcset="party-m.webp" width="1080" height="1619"><img src="party.webp" width="1600" height="1067" alt="שולחן מעוצב על הדשא, כריות ורודות ואוהל טיפי לבן" loading="lazy"></picture><div><h2>לא עוד הפעלה, יום הולדת שלם</h2><p>ככה זה נראה במציאות, מיום הצילום בפארק.</p></div></div>
 <div class="board"><div class="wall" id="wall">
-<svg class="thread" viewBox="0 0 1180 720" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-420 560C-160 420 20 700 250 640S480 560 590 690C500 600 470 560 510 530S585 540 590 575C600 535 640 505 672 530S690 610 590 690C760 640 860 700 1000 600S1300 420 1620 520"/></svg>
-<button type="button" class="print" style="--x:35%;--y:-5.36%;--w:30%;--r:-2deg;--z:4;--mx:13%;--my:-2.49%;--mw:74%;--tr:4deg"><span><img src="p1.webp" width="960" height="1200" loading="lazy" alt="שולחן ערוך עם סלסלות קש, כרטיסי שם ומנורות קטנות"><em>השולחן מחכה לבנות</em></span></button>
-<button type="button" class="print" style="--x:68.5%;--y:-3.84%;--w:22.5%;--r:5deg;--z:2;--mx:46.5%;--my:21.01%;--mw:50%;--tr:-5deg"><span><img src="p2.webp" width="960" height="1200" loading="lazy" alt="אוהל טיפי לבן ליד השולחן, וכריות ורודות על הדשא"><em>פינת האוהל</em></span></button>
-<button type="button" class="print" style="--x:8.5%;--y:-1.96%;--w:22.5%;--r:-6deg;--z:2;--mx:3%;--my:23.49%;--mw:50%;--tr:6deg"><span><img src="p3.webp" width="960" height="1200" loading="lazy" alt="כיסאות ורודים עם חלוקי סאטן, מגבות וגיגיות"><em>ספא לרגליים</em></span></button>
-<button type="button" class="print" style="--x:15.5%;--y:30.18%;--w:21%;--r:4deg;--z:3;--mx:47%;--my:39.17%;--mw:50%;--tr:-3deg"><span><img src="p4.webp" width="960" height="1200" loading="lazy" alt="מראות לב מוזהבות, לקים ופרחים ורודים"><em>מניקור ולקים</em><svg class="fx" aria-hidden="true"><use href="#clip"/></svg></span></button>
-<button type="button" class="print" style="--x:63%;--y:29.55%;--w:21%;--r:-4deg;--z:3;--mx:2%;--my:41.72%;--mw:50%;--tr:5deg"><span><img src="g5.webp" width="960" height="1200" loading="lazy" alt="סלסלה ומסרקים שעוצבו ביד"><em>מוכנות ליצור</em></span></button>
-<button type="button" class="print" style="--x:4.5%;--y:63.21%;--w:22.5%;--r:-4deg;--z:2;--mx:47%;--my:56.92%;--mw:50%;--tr:4deg"><span><img src="p6.webp" width="960" height="1200" loading="lazy" alt="עגלה שקופה עם מברשות, לקים ונצנצים"><em>עגלת הגלאם</em></span></button>
-<button type="button" class="print" style="--x:73%;--y:62.50%;--w:22.5%;--r:4deg;--z:2;--mx:3%;--my:59.88%;--mw:50%;--tr:-4deg"><span><img src="p7.webp" width="960" height="1200" loading="lazy" alt="כיסא עם חלוק סאטן ועליו הכיתוב Birthday Princess"><em>לכלת השמחה</em></span></button>
-<button type="button" class="print" style="--x:37.5%;--y:62.50%;--w:25%;--r:2deg;--z:3;--mx:13%;--my:76.92%;--mw:74%;--tr:-3deg"><span><img src="p8.webp" width="960" height="1200" loading="lazy" alt="שולחן ארוך על הדשא, אוהל לבן ובוגנוויליה פורחת"><em>מקום לכל אחת</em></span></button>
+<button type="button" class="print"><span><img src="p1.webp" width="960" height="1200" loading="lazy" alt="שולחן ערוך עם סלסלות קש, כרטיסי שם ומנורות קטנות"><em>השולחן מחכה לבנות</em></span></button>
+<button type="button" class="print"><span><img src="p2.webp" width="960" height="1200" loading="lazy" alt="אוהל טיפי לבן ליד השולחן, וכריות ורודות על הדשא"><em>פינת האוהל</em></span></button>
+<button type="button" class="print"><span><img src="p3.webp" width="960" height="1200" loading="lazy" alt="כיסאות ורודים עם חלוקי סאטן, מגבות וגיגיות"><em>ספא לרגליים</em></span></button>
+<button type="button" class="print"><span><img src="p4.webp" width="960" height="1200" loading="lazy" alt="מראות לב מוזהבות, לקים ופרחים ורודים"><em>מניקור ולקים</em></span></button>
+<button type="button" class="print"><span><img src="g5.webp" width="960" height="1200" loading="lazy" alt="סלסלה ומסרקים שעוצבו ביד"><em>מוכנות ליצור</em></span></button>
+<button type="button" class="print"><span><img src="p6.webp" width="960" height="1200" loading="lazy" alt="עגלה שקופה עם מברשות, לקים ונצנצים"><em>עגלת הגלאם</em></span></button>
+<button type="button" class="print"><span><img src="p7.webp" width="960" height="1200" loading="lazy" alt="כיסא עם חלוק סאטן ועליו הכיתוב Birthday Princess"><em>לכלת השמחה</em></span></button>
+<button type="button" class="print"><span><img src="p8.webp" width="960" height="1200" loading="lazy" alt="שולחן ארוך על הדשא, אוהל לבן ובוגנוויליה פורחת"><em>מקום לכל אחת</em></span></button>
 </div></div>
 <dialog id="big" aria-label="תמונה מוגדלת"><div><img alt=""><p></p></div><button type="button" aria-label="סגירה">✕</button></dialog>
 </section>
@@ -395,35 +391,21 @@ section{overflow-x:clip}
 .dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .mid{position:relative;z-index:2}
 .logo{position:relative}.logo img{width:100%}
-.logo span{position:absolute;inset:0;-webkit-mask:url(logo.webp) center/100% 100%;mask:url(logo.webp) center/100% 100%;background:linear-gradient(105deg,#fff0 42%,#fffd 50%,#fff0 58%) 130% 0/260% 100% no-repeat;animation:shine 6s 1s ease-in-out infinite}
+.logo span{position:absolute;inset:0;-webkit-mask:url(logo.webp) center/100% 100%;mask:url(logo.webp) center/100% 100%;background:linear-gradient(105deg,#fff0 42%,#fffd 50%,#fff0 58%) 130% 0/260% 100% no-repeat;animation:shine 6s 1s ease-in-out 2}
 @keyframes shine{0%{background-position:130% 0}38%,100%{background-position:-40% 0}}
 .hero>.bow{top:-6px}
 .act{z-index:-2}@media(max-width:800px){.stage{z-index:-2}}
 @media(min-width:801px){.hero>.bow{left:-1.200vw}}@media(max-width:800px){.hero>.bow{right:-2vw}}
 .hero .bow{transform-origin:50% 0}
-.ring{position:relative;background:none!important;animation:bob 6s ease-in-out infinite}
-.world:nth-child(2) .ring{animation-delay:-2s}.world:nth-child(3) .ring{animation-delay:-3.500s}.world:nth-child(4) .ring{animation-delay:-5s}
-.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(glitter.webp) center/150px;animation:spin 40s linear infinite}
+.ring{position:relative;background:none!important}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(glitter.webp) center/150px}
 .ring img{position:relative}
-@keyframes spin{to{transform:rotate(1turn)}}
-@keyframes bob{50%{transform:translateY(-12px)}}
 #how{position:relative;isolation:isolate;overflow:hidden}
-#how::before{content:"";position:absolute;z-index:-1;inset:-30%;background:linear-gradient(115deg,#fff0 30%,#ffffff80 42%,#fff0 52%,#ffffff4d 62%,#fff0 72%);animation:satin 14s ease-in-out infinite alternate}
-@keyframes satin{from{transform:translateX(-14%)}to{transform:translateX(14%)}}
-.h svg,.h::after{animation:beat 3.200s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
-.line svg{animation:beat 3.200s ease-in-out infinite}
 @keyframes beat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.130)}20%{transform:scale(1)}30%{transform:scale(1.080)}}
-.sw{transform-origin:50% 4%;animation:swing 6s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(-2.500deg)}50%{transform:rotate(2.500deg)}}
-.fl{animation:fl 5s ease-in-out infinite}.fl.b{animation-duration:6.500s;animation-delay:-2s}.fl.c{animation-duration:5.800s;animation-delay:-3.500s}
-@keyframes fl{50%{transform:translateY(-12px)}}
-@keyframes bob2{0%,100%{transform:rotate(-5deg)}50%{transform:translateY(-5px) rotate(5deg)}}
-fieldset label img{animation:bob2 5s ease-in-out infinite}
-fieldset p+*{animation:none}
-fieldset label[for=c2] img{animation-delay:-1.700s}fieldset label[for=c3] img{animation-delay:-3.300s}
-footer nav a svg{animation:bob2 4.500s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
+/* כניסה עדינה, פעם אחת */
+.in{opacity:0;translate:0 16px}.in.go{opacity:1;translate:0 0;transition:opacity .5s ease-out var(--d,0s),translate .5s ease-out var(--d,0s)}
 .deco{position:absolute;z-index:0;pointer-events:none;width:var(--w,40px)}
-.deco img{width:100%;animation:tw 4s ease-in-out infinite;animation-delay:var(--t,0s)}
+.deco img{width:100%}
 #parties,#gift,#book{position:relative}#parties>.wrap,#gift>.wrap,#book>.wrap{position:relative;z-index:1}
 .pop{position:fixed;z-index:9;width:22px;pointer-events:none;margin:-12px}
 </style>
@@ -470,7 +452,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const g=i=>$(i).va
 $('fix').addEventListener('click',()=>{$('done').hidden=true;$('f').hidden=false;$('mom').focus()});
 const now=new Date();$('day').min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 upd();
-const io=new IntersectionObserver(es=>$('hd').classList.toggle('on',!es[0].isIntersecting));io.observe($('hero'));
+const io=new IntersectionObserver(es=>$('hd').classList.toggle('on',!es[0].isIntersecting),{rootMargin:'-80px 0px 0px'});io.observe($('hero'));
 // תפריט, וסימון החלק שבו נמצאים
 $('ham').onclick=()=>$('menu').showModal();$('menu').addEventListener('click',e=>{if(e.target.closest('a,button'))$('menu').close()});
 const at=new IntersectionObserver(es=>es.forEach(e=>document.querySelectorAll(`#hd nav a[href="#${e.target.id}"],#menu .main a[href="#${e.target.id}"]`).forEach(a=>e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))),{rootMargin:'-45% 0px -54%'});document.querySelectorAll('section[id]').forEach(e=>at.observe(e));
@@ -480,61 +462,15 @@ const at=new IntersectionObserver(es=>es.forEach(e=>document.querySelectorAll(`#
 {
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),hero=document.getElementById('hero'),root=document.documentElement;
 const q=s=>[...document.querySelectorAll(s)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>1-(1-t)**3;
-q('#how li,footer nav a').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
 
-// נצנצים קטנים שמפוזרים בדף ונעים בקצב שונה מהגלילה
-[['parties','4%','12%',46,.10],['parties','93%','30%',34,-.14],['parties','8%','84%',30,-.10],['about','3%','8%',40,.10],['about','95%','86%',34,-.12],['gift','96%','6%',40,.12],['gift','4%','70%',34,-.12],['gift','94%','82%',44,.10],['book','6%','14%',44,.12],['book','92%','38%',34,-.12],['book','5%','76%',36,.10]]
- .forEach(([id,x,y,w,v],n)=>{const d=document.createElement('span');d.className='deco';d.dataset.speed=v;d.style.cssText=`left:${x};top:${y};--w:${w}px;--t:-${n*.7}s`;d.innerHTML='<img src="star.webp" width="120" height="130" alt="">';document.getElementById(id).append(d)});
-q('.pouch').forEach(p=>{const d=document.createElement('div');d.className='sw';d.style.cssText='position:absolute;inset:0';d.append(...p.childNodes);p.append(d)});
+// נצנצים קטנים, במקום קבוע
+[['parties','93%','14%',34],['about','4%','8%',38],['gift','95%','8%',38],['book','6%','10%',38],['book','93%','62%',30]]
+ .forEach(([id,x,y,w])=>{const d=document.createElement('span');d.className='deco';d.style.cssText=`left:${x};top:${y};--w:${w}px`;d.innerHTML='<img src="star.webp" width="120" height="130" alt="">';document.getElementById(id).append(d)});
 
-// כניסה ויציאה לפי הגלילה: כל אלמנט מגיע מכיוון משלו, ובדרך חזרה עושה את אותה תנועה לאחור
-const kinds={up:[0,90,0,1],down:[0,-70,0,1],right:[150,20,8,1],left:[-150,20,-8,1],zoom:[0,30,0,.6],spin:[0,60,-35,.5],tilt:[0,120,6,.92]};
-const FX=[];
-const add=(sel,kind,step=0,exit=true)=>q(sel).forEach((e,i)=>FX.push({e,k:kinds[typeof kind==='function'?kind(i):kind],d:(step?i%4:0)*step,exit,c:null}));
-add('.sec h2','up');add('.sec .line','zoom');
-add('.world .ring',i=>['right','up','up','left'][i%4]);q('.world .ring').forEach(e=>{const w=document.createElement('div');e.before(w);w.append(e);FX.find(f=>f.e===e).e=w});
-add('.world h3,.world p','up');
-add('.photo h2,.photo p','up');
-if(innerWidth<900)add('.reel','up',0,false);else add('.reel figure',i=>['right','tilt','left'][i],0,false);add('.more','up');
-add('.arch','right');add('#about p','up');add('.pouch','left');add('#gift .txt>p','up');add('#gift li','right',.1);
-add('#how li .h','spin',.1);add('#how li>div:last-child','up',.1);
-add('#faq dl div',i=>i%2?'left':'right');add('#book h2+p','up',0,false);add('fieldset label','spin',.1,false);add('label.f','up',.05,false);add('#book .full .btn','zoom',0,false);
-add('footer img','zoom',0,false);add('footer nav a','spin',.08,false);
-let vh=innerHeight,max=1;
-const top=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
-const wall=document.getElementById('wall'),PR=[...wall.querySelectorAll('.print')].map(e=>({e})),thread=wall.querySelector('path');
-const measure=()=>{const f=PR[0].e,cx=f.offsetLeft+f.offsetWidth/2,cy=f.offsetTop+f.offsetHeight/2;PR.forEach(o=>{o.dx=cx-o.e.offsetLeft-o.e.offsetWidth/2;o.dy=cy-o.e.offsetTop-o.e.offsetHeight/2});wall.t=top(wall);vh=innerHeight;max=Math.max(1,root.scrollHeight-vh);FX.forEach(f=>{f.t=top(f.e);f.h=f.e.offsetHeight});D.forEach(d=>d.t=top(d.e))};
-const D=q('.deco').map(e=>({e,v:+e.dataset.speed}));
-const photo=document.querySelector('.photo img'),arc=document.querySelector('.hero .arc'),bow=document.querySelector('.hero .bow'),mid=document.querySelector('.mid'),A=q('.act');
-let sy=scrollY,run=0,off=false;
-const draw=()=>{
- const y=sy,on=!calm.matches;
- FX.forEach(f=>{
-  let p=1,out=0;
-  if(on){const span=Math.max(60,Math.min(vh*.34,vh-(f.t-max)));p=clamp((y+vh-f.t)/span-f.d*1.2,0,1);if(y>=max-2)p=1;
-   if(f.exit)out=clamp(1-(f.t+f.h-y-20)/(vh*.22),0,1)}
-  const key=p.toFixed(3)+out.toFixed(3);if(key===f.c)return;f.c=key;
-  const a=1-ease(p),[x,dy,ro,sc]=f.k,s=f.e.style,m=innerWidth<800?.6:1;
-  if(!a&&!out){s.translate=s.rotate=s.scale=s.opacity='';return}
-  s.translate=`${(a+out*.6)*x*m}px ${a*dy-out*46}px`;s.rotate=`${a*ro-out*ro*.6}deg`;s.scale=1-(1-sc)*a-.12*out;s.opacity=clamp(1-a*1.15,0,1)*(1-out*.85);
- });
- // התמונות נפרשות מערימה אחת, וקו הלב מצויר מאחוריהן
- const wp=on?(y+vh-wall.t)/vh:9;
- PR.forEach((o,i)=>{const a=1-ease(clamp((wp-.18-i*.05)/.5,0,1));o.e.style.translate=a?`${o.dx*a}px ${o.dy*a}px`:'';o.e.style.rotate=a?`${(i-2)*9*a}deg`:''});
- thread.style.strokeDasharray=1;thread.style.strokeDashoffset=1-clamp((wp-.35)/(.55+wall.offsetHeight/vh*.35),0,1);
- const h=on?clamp(y/hero.offsetHeight,0,1):0,w=innerWidth;
- A[0].style.translate=`${-h*w*.22}px ${h*40}px`;A[1].style.translate=`${h*w*.2}px ${h*40}px`;
- arc.style.translate=`0 ${-h*160}px`;bow.style.translate=`0 ${-h*190}px`;
- mid.style.translate=`0 ${h*90}px`;mid.style.scale=1-h*.14;
- if(photo){const b=photo.parentNode,k=on?clamp((y+vh-b.offsetTop-b.offsetParent.offsetTop)/(vh+b.offsetHeight),0,1):1;photo.style.transform=`scale(${1.28-k*.26})`}
- D.forEach(d=>d.e.style.translate=on?`0 ${(y+vh/2-d.t)*d.v}px`:'');
-};
-const loop=()=>{const g=scrollY-sy;sy=Math.abs(g)<.4||calm.matches?scrollY:sy+g*.16;draw();run=sy!==scrollY?requestAnimationFrame(loop):0};
-const kick=()=>{run||=requestAnimationFrame(loop)};
-addEventListener('scroll',kick,{passive:true});
-new ResizeObserver(()=>{measure();FX.forEach(f=>f.c=null);kick()}).observe(document.body);
-addEventListener('resize',()=>{measure();kick()});calm.addEventListener('change',()=>{FX.forEach(f=>f.c=null);kick();wake()});
-try{measure();draw()}catch(e){FX.forEach(f=>f.e.style.cssText='')}
+// כניסה: כל חלק עולה מעט ומופיע פעם אחת, בלי חישובים בזמן הגלילה
+if(!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ q('.sec h2,.world,.print,.reel,.arch,.story,.pouch,#gift .txt,#how li,#faq dl div').forEach(e=>{const i=[...e.parentNode.children].indexOf(e);e.style.setProperty('--d',(e.matches('.print,.world,#how li,#faq dl div')?i%(innerWidth<800?2:4)*.07:0)+'s');e.classList.add('in');io.observe(e)})}
+const A=q('.act');
 
 // הנפשת האיור: ליטל נושמת, ממצמצת, מחייכת, מזיזה את המברשת והשיער. הפרחים מתנדנדים
 const VS='attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0,1);}';
@@ -545,10 +481,10 @@ void main(){
  if(m<.5){vec2 p=u*vec2(540.,615.);float f=pow(clamp((330.-p.y)/300.,0.,1.),1.4);
   vec2 d=vec2(sin(t*.9+p.x*.006)*11.+sin(t*1.7+p.y*.02)*2.5,sin(t*.7+p.x*.012)*3.)*f;gl_FragColor=texture2D(s,(p-d)/vec2(540.,615.));return;}
  vec2 z=vec2(455.,715.),p=u*z,d=vec2(0.);
- float at=.030*sin(t*.75)+.012*sin(t*1.9),head=1.-smoothstep(255.,350.,p.y);
+ float at=.018*sin(t*.75)+.006*sin(t*1.9),head=1.-smoothstep(255.,350.,p.y);
  d+=turn(p,vec2(235.,345.),at)*head;
  float hair=smoothstep(250.,300.,p.x)*smoothstep(210.,430.,p.y)*(1.-smoothstep(520.,600.,p.y));
- d+=vec2(sin(t*1.1-p.y*.013)*9.+sin(t*2.1-p.y*.03)*2.5,cos(t*1.1-p.y*.013)*2.)*hair;
+ d+=vec2(sin(t*1.1-p.y*.013)*5.+sin(t*2.1-p.y*.03)*1.2,cos(t*1.1-p.y*.013)*1.2)*hair;
  float body=exp(-pow(length((p-vec2(215.,470.))/vec2(170.,110.)),2.))*(1.-smoothstep(560.,620.,p.y));
  d+=vec2((p.x-215.)*.014,-3.2)*sin(t*1.35)*body;
  vec2 q0=p-turn(p,vec2(235.,345.),at)*head;
@@ -558,8 +494,8 @@ void main(){
  vec2 e=(q-vec2(124.,135.))/125.;
  if(b>0.&&e.x>0.&&e.y>0.&&e.x<1.&&e.y<1.){vec4 c2=texture2D(k,e);o=mix(o,vec4(c2.rgb/max(c2.a,.01),1.),c2.a*b);}
  // היד והמברשת: שכבה אחת שלמה שנעה מהאמה וממפרק היד
- vec2 arm=turn(p,vec2(137.,492.),.034*sin(t*.9))*(1.-smoothstep(410.,488.,p.y));
- arm+=turn(p,vec2(157.,408.),.050*sin(t*1.5-.8)+w*.065*sin(t*6.))*(1.-smoothstep(360.,425.,p.y));
+ vec2 arm=turn(p,vec2(137.,492.),.020*sin(t*.9))*(1.-smoothstep(410.,488.,p.y));
+ arm+=turn(p,vec2(157.,408.),.026*sin(t*1.5-.8)+w*.050*sin(t*6.))*(1.-smoothstep(360.,425.,p.y));
  vec4 f=texture2D(n,clamp((p-arm-vec2((p.x-215.)*.014,-3.2)*sin(t*1.35)*body)/z,.001,.999));
  gl_FragColor=f+o*(1.-f.a);}`;
 const actors=[];let wave=0,joy=0,raf=0;
@@ -574,7 +510,7 @@ const act=async box=>{
  tex(await pic(lady?'body.webp':im.getAttribute('src')),0);if(lady){tex(await pic('blink.webp'),1);tex(await pic('hand.webp'),2)}
  const U=n=>g.getUniformLocation(pr,n);g.uniform1i(U('s'),0);g.uniform1i(U('k'),1);g.uniform1i(U('n'),2);g.uniform1f(U('m'),lady?1:0);const uT=U('t'),uB=U('b'),uW=U('w'),uG=U('g');
  box.append(cv);const o={box,im,cv,vis:true,draw(t,b){
-  const W=Math.min(Math.round(box.clientWidth*Math.min(devicePixelRatio||1,2)),im.naturalWidth||910),H=Math.round(W*im.height/im.width);
+  const W=Math.min(Math.round(box.clientWidth*Math.min(devicePixelRatio||1,1.5)),im.naturalWidth||910),H=Math.round(W*im.height/im.width);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.viewport(0,0,W,H)}
   g.uniform1f(uT,t);g.uniform1f(uB,b);g.uniform1f(uW,wave);g.uniform1f(uG,joy);g.drawArrays(g.TRIANGLE_STRIP,0,4);im.style.visibility='hidden'}};
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();im.style.visibility='';cv.remove();actors.splice(actors.indexOf(o),1)});
@@ -582,26 +518,25 @@ const act=async box=>{
  actors.push(o);wake()};
 
 const dust=document.getElementById('dust'),c2=dust.getContext('2d');let W,H,P=[],vis=true,last=0,next=2.4,happy=0;
-const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;dust.width=W*d;dust.height=H*d;c2.setTransform(d,0,0,d,0,0);
- P=Array.from({length:W<800?28:50},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()**2*5,v:8+Math.random()*16,p:Math.random()*6.3,s:.7+Math.random()*1.4,c:Math.random()<.5?'#fff':'#dc9478'}))};
-const frame=ms=>{raf=0;const t=ms/1000,dt=Math.min(t-last,.05);last=t;
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H=hero.clientHeight;dust.width=W*d;dust.height=H*d;c2.setTransform(d,0,0,d,0,0);
+ P=Array.from({length:W<800?12:22},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()**2*5,v:8+Math.random()*16,p:Math.random()*6.3,s:.7+Math.random()*1.4,c:Math.random()<.5?'#fff':'#dc9478'}))};
+const frame=ms=>{raf=0;if(ms-last*1000<30)return wake();const t=ms/1000,dt=Math.min(t-last,.05);last=t;
  c2.clearRect(0,0,W,H);
  for(const a of P){a.y-=a.v*dt;a.p+=a.s*dt;if(a.y<-8){a.y=H+8;a.x=Math.random()*W}
   const x=a.x+Math.sin(a.p)*12,r=a.r;c2.globalAlpha=.12+.75*Math.sin(a.p*1.3)**2;c2.fillStyle=a.c;c2.beginPath();
   if(r>2.2){const k=r*.16,R=r*1.5;c2.moveTo(x,a.y-R);c2.quadraticCurveTo(x+k,a.y-k,x+R,a.y);c2.quadraticCurveTo(x+k,a.y+k,x,a.y+R);c2.quadraticCurveTo(x-k,a.y+k,x-R,a.y);c2.quadraticCurveTo(x-k,a.y-k,x,a.y-R)}else c2.arc(x,a.y,r*.8,0,7);c2.fill()}
  if(t>next+.22)next=t+2.6+Math.random()*2.6;const z=t-next,b=z>0?clamp(Math.min(z/.04,(.2-z)/.05),0,1):0;
  const cyc=(t%9)/9,smile=clamp(Math.sin((cyc-.25)*6.283)*1.6,0,1);joy+=((ms<happy?1.25:smile)-joy)*.07;wave+=((ms<happy?1:0)-wave)*.08;
- bow.style.rotate=Math.sin(t*.9)*1.3+'deg';
  for(const o of[...actors])if(o.vis)o.draw(t,b);
  wake()};
 const wake=()=>{if(calm.matches){for(const o of actors)o.draw(0,0);c2.clearRect(0,0,W||0,H||0);return}if(!raf&&(vis||actors.some(o=>o.vis))&&!document.hidden)raf=requestAnimationFrame(frame)};
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;wake()}).observe(hero);document.addEventListener('visibilitychange',wake);
 new ResizeObserver(()=>{if(hero.clientWidth!==W||Math.abs(hero.clientHeight-H)>80)size()}).observe(hero);
-A.forEach(x=>act(x).catch(()=>{}));
+act(A[1]).catch(()=>{});
 // נגיעה בליטל: היא מחייכת ומנופפת במברשת
 [A[1]].forEach(a=>{a.addEventListener('pointerenter',()=>{happy=performance.now()+1800});a.addEventListener('click',()=>{happy=performance.now()+2200})});
 
-{const big=document.getElementById('big');wall.addEventListener('click',e=>{const p=e.target.closest('.print');if(!p||!big.showModal)return;const i=p.querySelector('img'),b=big.querySelector('img');b.src=i.getAttribute('src');b.alt=i.alt;big.querySelector('p').textContent=p.querySelector('em').textContent;big.showModal()});
+{const big=document.getElementById('big'),wall=document.getElementById('wall');wall.addEventListener('click',e=>{const p=e.target.closest('.print');if(!p||!big.showModal)return;const i=p.querySelector('img'),b=big.querySelector('img');b.src=i.getAttribute('src');b.alt=i.alt;big.querySelector('p').textContent=p.querySelector('em').textContent;big.showModal()});
 big.addEventListener('click',()=>big.close())}
 // פיזור נצנצים כשבוחרים יצירה
 q('fieldset input').forEach(i=>i.addEventListener('change',()=>{if(calm.matches)return;const r=i.labels[0].querySelector('img').getBoundingClientRect();
