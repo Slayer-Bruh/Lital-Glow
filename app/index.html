@@ -35,7 +35,7 @@ header img{height:54px;margin-inline-end:auto}
 .round{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--rose);text-decoration:none;flex:none}
 main{max-width:1040px;margin:auto;padding:6px 18px 120px}
 nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--white);border-top:1px solid var(--satin);padding-bottom:env(safe-area-inset-bottom)}
-nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr)}
 nav button{position:relative;border:0;background:none;height:66px;display:grid;place-items:center;align-content:center;gap:3px;font-size:14px;color:var(--soft)}
 nav button[aria-current]{color:var(--rose);font-weight:500}nav svg{width:25px;height:25px}
 nav b{position:absolute;top:7px;inset-inline-start:calc(50% + 7px);min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:13px;line-height:20px;font-weight:500;padding:0 5px}
@@ -60,6 +60,17 @@ main section{margin-bottom:28px}main section>h2{margin-bottom:10px}
 .day{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center}.day time{text-align:center;background:var(--pink);border-radius:15px;padding:7px 0;line-height:1.1;font-size:14px}.day time b{display:block;font-size:24px;font-weight:500;color:var(--rose)}
 .pre{white-space:pre-line}
 @media(min-width:800px){.sum{grid-template-columns:repeat(4,1fr)}.list{grid-template-columns:1fr 1fr}}
+/* ציוד */
+.girls{display:flex;align-items:center;gap:10px;background:var(--white);border-radius:20px;padding:10px 16px;margin-bottom:12px}.girls span{margin-inline-end:auto}.girls b{min-width:34px;text-align:center;font-size:24px;font-weight:500;color:var(--rose)}.girls .round{background:var(--pink)}
+.prog{margin:0 2px 16px}.prog i{display:block;height:8px;border-radius:8px;background:var(--satin);margin-top:6px;overflow:hidden}.prog i::before{content:"";display:block;height:100%;width:var(--p);border-radius:8px;background:var(--rose);transition:width .25s}
+.gear{background:var(--white);border-radius:20px;overflow:hidden}
+.item{display:flex;align-items:center;border-top:1px solid var(--pink)}.item:first-child{border-top:0}
+.tick{flex:none;width:56px;min-height:58px;align-self:stretch;border:0;background:none;display:grid;place-items:center;color:#fff}.tick::before{content:"";grid-area:1/1;width:26px;height:26px;border:2px solid var(--rose);border-radius:9px;box-sizing:border-box}.tick svg{grid-area:1/1;width:18px;height:18px;z-index:1;opacity:0}
+.tick[aria-checked=true]::before{background:var(--rose)}.tick[aria-checked=true] svg{opacity:1}
+.item .open{all:unset;box-sizing:border-box;flex:1;cursor:pointer;padding:9px 0 9px 14px;line-height:1.3}.item .open:focus-visible,.tick:focus-visible{outline:3px solid var(--rose);outline-offset:-3px;border-radius:14px}
+.item .open b{font-weight:500}.item small{display:block;font-size:15px;color:var(--soft)}.item small.why{color:var(--rose)}
+.tick[aria-checked=true]+.open b{color:var(--soft);text-decoration:line-through}
+.item .qty{flex:none;padding-inline-end:16px;font-size:19px;font-weight:500;color:var(--rose)}
 /* חלון עריכה */
 .box{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:11px 10px;background:var(--white);border-radius:20px;padding:14px;border:0;margin:0}
 .box>h3{grid-column:1/-1;font-size:18px;color:var(--rose);display:flex;justify-content:space-between;align-items:baseline;gap:10px}.box>h3 small{font-size:15px;font-weight:400;color:var(--soft)}
@@ -94,6 +105,8 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--rose) 50%),l
 <symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8"/></symbol>
 <symbol id="ppl" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M15.500 5.200a3.500 3.500 0 0 1 0 6.600M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></symbol>
 <symbol id="box" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7.500h18V11H3zM12 7.500V20M12 7.500C9 7.500 7 6.500 7 5s3-2.500 5 2.500C14 2.500 17 3.500 17 5s-2 2.500-5 2.500z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8M9 14l2.200 2.200L15.200 12"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500" stroke-width="3.500"/></symbol><symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="tel" viewBox="0 0 24 24"><path d="M6 3h3.500l1.500 5-2.200 1.500a12 12 0 0 0 5.700 5.700L16 13l5 1.500V18c0 1.700-1.300 3-3 3C10.500 21 3 13.500 3 6c0-1.700 1.300-3 3-3z"/></symbol>
 <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.500 3.500-7 8-7s7.300 2.500 8 7"/></symbol>
@@ -160,7 +173,22 @@ const card=(d,w)=>`<div class="card"><button class="open" data-deal="${d.id}"><h
 const dcard=d=>`<div class="card"><button class="open" data-deal="${d.id}"><span class="day"><time><b>${day(d.event_date).getDate()}</b>${fmt(d.event_date,{weekday:'short'})}</time><span><h3>${h(kid(d)||who(d))}</h3><p class="muted">${h([d.event_time&&d.event_time.slice(0,5),d.place,d.girls&&d.girls+' בנות'].filter(Boolean).join(', ')||who(d))}</p>${d.status==='done'?'<span class="tag t-done" style="margin:0">בוצע</span>':left(d)?`<p class="why">נשאר לשלם ${nis(left(d))}</p>`:''}</span></span></button>${acts(d.phone)}</div>`;
 const empty=(t,b='')=>`<div class="empty"><p>${t}</p>${b}</div>`,addb='<button class="btn" data-do="add">להוסיף ליד</button>';
 
+/* ציוד: נטען בנפרד, רק כשנכנסים ללשונית */
+let G=null,gf='all',busy=0;const AREAS=['שולחן','אווירה','ספא','מניקור','גלאם','יצירה','מתנה','שונות'];
+const gapi=async(action,p={})=>{busy++;let r;try{r=await rpc('glow_gear',{p_token:token,p_action:action,p})}catch{toast('אין חיבור כרגע. נסי שוב');return null}finally{busy--}
+ if(r.error){if(r.error==='auth'){keep(null);S.close();gate()}else toast(r.error==='bad'?'אחד הפרטים לא תקין, כדאי לבדוק את הכמויות':'משהו לא עבד');return null}
+ if(!busy)G=r;return r};
+const need=g=>g.per_girl?Math.max(0,G.girls+(g.need||0)):g.need,short=g=>g.have!=null&&need(g)!=null&&g.have<need(g);
+const loadGear=async()=>{if(await gapi('all')&&tab==='gear'&&!S.open)draw()};
 const VIEW={
+ gear(){if(!G)return '<div class="top"><h1>ציוד</h1></div><p class="muted">טוען…</p>';const a=G.gear,n=a.filter(g=>g.packed).length,F={all:'הכול',left:'עוד לא ארוז',buy:'חסר לי'},l=a.filter(g=>gf==='all'||(gf==='left'?!g.packed:short(g))),ar=[...new Set([...AREAS,...a.map(g=>g.area)])];
+  return `<div class="top"><h1>ציוד</h1><button class="btn alt" style="background:var(--white)" data-gear="">${ico('plus')}פריט</button></div>
+ <div class="girls"><span>כמה בנות באירוע?</span><button class="round" data-girls="-1" aria-label="פחות">${ico('minus')}</button><b aria-live="polite">${G.girls}</b><button class="round" data-girls="1" aria-label="עוד">${ico('plus')}</button></div>
+ <div class="prog"><span>${n&&n===a.length?'הכול ארוז, בהצלחה!':`ארזת ${n} מתוך ${a.length}`}</span><i style="--p:${a.length?n/a.length*100:0}%"></i></div>
+ <div class="chips">${Object.entries(F).map(([k,v])=>`<button data-gf="${k}" aria-pressed="${k===gf}">${v}</button>`).join('')}</div>
+ ${ar.map(x=>{const t=l.filter(g=>g.area===x);return t.length?`<section><h2>${h(x)}</h2><div class="gear">${t.map(g=>`<div class="item"><button class="tick" role="checkbox" aria-checked="${g.packed}" data-pick="${g.id}" aria-label="ארוז: ${h(g.name)}">${ico('ok')}</button><button class="open" data-gear="${g.id}"><b>${h(g.name)}</b>${short(g)?`<small class="why">יש ${g.have}, חסר ${need(g)-g.have}</small>`:''}${g.notes?`<small>${h(g.notes)}</small>`:''}</button>${need(g)!=null?`<span class="qty" aria-label="צריך ${need(g)}">${need(g)}</span>`:''}</div>`).join('')}</div></section>`:''}).join('')||empty(gf==='left'?'הכול כבר ארוז.':gf==='buy'?'לא חסר כלום. כדי שאדע מה חסר, ממלאים בכל פריט כמה יש לך.':'הרשימה ריקה.')}
+ ${n?'<p style="text-align:center"><button class="del" data-do="unpack">לאירוע חדש: לנקות את הסימונים</button></p>':''}`},
+
 home(){const t=today(),m=t.slice(0,7),nx=D.deals.filter(d=>d.status==='booked'&&d.event_date>=t).sort(by),mon=D.deals.filter(d=>sold(d)&&d.event_date?.startsWith(m)),todo=D.deals.map(d=>[d,why(d)]).filter(x=>x[1]),n=nx[0],hr=new Date().getHours();
  return `<div class="top"><h1>${hr<5||hr>20?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':'ערב טוב'}, ליטל</h1></div>
  <div class="sum"><div><b>${D.deals.filter(d=>d.status==='new').length}</b>לידים חדשים</div><div><b>${nx.length}</b>אירועים קרובים</div><div><b>${nis(mon.reduce((s,d)=>s+ +(d.price||0),0))}</b>אירועים החודש</div><div><b>${nis(D.deals.filter(sold).reduce((s,d)=>s+left(d),0))}</b>נשאר לגבות</div></div>
@@ -173,7 +201,7 @@ bookings(){const t=today(),l=D.deals.filter(d=>sold(d)&&d.event_date&&(past?d.ev
 clients(){const q=find.trim(),l=D.clients.filter(c=>!q||(c.name+' '+c.phone).includes(q));
  return `<div class="top"><h1>לקוחות</h1></div>${D.clients.length?`<input class="find" id="find" type="search" placeholder="חיפוש לפי שם או טלפון" aria-label="חיפוש" value="${h(find)}">`:''}${l.length?`<div class="list">${l.map(c=>{const e=D.deals.filter(d=>d.client_id===c.id&&sold(d));return `<div class="card"><button class="open" data-client="${c.id}"><h3>${h(c.name||c.phone)}</h3><p class="muted">${e.length===1?'אירוע אחד':e.length+' אירועים'}, ${nis(e.reduce((s,d)=>s+ +(d.price||0),0))}</p></button>${acts(c.phone)}</div>`}).join('')}</div>`:empty(q?'לא מצאתי לקוחה כזאת.':'כל מי שסוגרת אירוע נשמרת כאן לבד.')}`},
 packages(){return `<div class="top"><h1>חבילות</h1>${D.packages.length?`<button class="btn alt" style="background:var(--white)" data-pack="">${ico('plus')}חבילה</button>`:''}</div>${D.packages.length?`<div class="list">${D.packages.map(p=>`<div class="card"><button class="open" data-pack="${p.id}"><h3>${h(p.name)}${p.active?'':'<span class="tag t-lost">לא פעילה</span>'}</h3><p style="font-size:25px;font-weight:500;color:var(--rose)">${p.price==null?'בלי מחיר':nis(p.price)}</p><p class="muted">${h([p.max_girls&&`עד ${p.max_girls} בנות`,p.minutes&&`${p.minutes} דקות`].filter(Boolean).join(', '))}</p><p class="pre">${h(p.includes)}</p></button></div>`).join('')}</div>`:empty('עוד אין חבילות. חבילה שמוסיפים כאן אפשר לצרף להצעה בלחיצה.','<button class="btn" data-pack="">להוסיף חבילה</button>')}`}};
-const NAV=[['home','home','היום'],['leads','lead','לידים'],['bookings','cal','הזמנות'],['clients','ppl','לקוחות'],['packages','box','חבילות']];
+const NAV=[['home','home','היום'],['leads','lead','לידים'],['bookings','cal','הזמנות'],['clients','ppl','לקוחות'],['gear','bag','ציוד'],['packages','box','חבילות']];
 const draw=()=>{const n=D.deals.filter(d=>d.status==='new').length;$('nav').innerHTML=NAV.map(([k,i,t])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${ico(i,'l')}${t}${k==='leads'&&n?`<b>${n}</b>`:''}</button>`).join('');
  document.title=(n?`(${n}) `:'')+'ליטל Glow, ניהול';
  const f=document.activeElement?.id==='find'?document.activeElement.selectionStart:null;$('main').innerHTML=loaded?VIEW[tab]():'<p class="muted" style="padding:40px;text-align:center">טוען…</p>';if(f!==null&&$('find')){$('find').focus();$('find').setSelectionRange(f,f)}};
@@ -206,10 +234,14 @@ const clientSheet=c=>{cur=c;const e=D.deals.filter(d=>d.client_id===c.id).sort((
  <button type="button" class="btn alt w" data-do="again">${ico('plus')}אירוע חדש ללקוחה הזאת</button>${e.length?`<div class="w list" style="grid-template-columns:1fr"><h2>האירועים שלה</h2>${e.map(d=>`<button type="button" class="card" style="background:var(--pink)" data-deal="${d.id}"><span><h3>${h(kid(d)||'אירוע')}<span class="tag t-${d.status}">${ST[d.status]}</span></h3><p class="muted">${h([d.event_date&&fmt(d.event_date,{day:'numeric',month:'long',year:'numeric'}),d.price!=null&&nis(d.price)].filter(Boolean).join(', '))}</p></span></button>`).join('')}</div>`:''}<button type="button" class="del" data-do="client-del">למחוק את הלקוחה</button>`,async v=>{if(await api('client',{...v,id:c.id})){S.close();draw();toast('נשמר')}})};
 const packSheet=p=>{cur=p;sheet(p.id?h(p.name):'חבילה חדשה',`${inp('name','שם החבילה',p.name,'maxlength="80"','w')}${inp('price','מחיר בשקלים',p.price==null?'':+p.price,'type="number" inputmode="decimal" min="0"')}${inp('max_girls','עד כמה בנות',p.max_girls,'type="number" inputmode="numeric" min="1"')}${inp('minutes','כמה דקות',p.minutes,'type="number" inputmode="numeric" min="1"')}${inp('sort','מקום ברשימה',p.sort,'type="number" inputmode="numeric"')}
  <label class="w">מה כלול<textarea name="includes" maxlength="2000" style="min-height:150px" placeholder="כל פריט בשורה משלו">${h(p.includes)}</textarea></label><label class="sw"><input type="checkbox" name="active" ${p.active!==false?'checked':''}>החבילה פעילה, ואפשר לבחור בה בהצעות</label>${p.id?'<button type="button" class="del" data-do="pack-del">למחוק את החבילה</button>':''}`,async v=>{if(!v.name.trim())return toast('צריך שם לחבילה');if(await api('package',{...v,id:p.id||''})){S.close();draw();toast('נשמר')}})};
+const gearSheet=g=>{cur=g;const ar=[...new Set([...AREAS,...G.gear.map(x=>x.area)])];sheet(g.id?h(g.name):'פריט חדש',box('הפריט',inp('name','שם',g.name,'maxlength="80"','w')+sel('area','לאן זה שייך',g.area,ar.map(x=>[x,x]),'w')+`<label class="sw"><input type="checkbox" name="used_up" ${g.used_up?'checked':''}>מתכלה, צריך לקנות שוב</label>`)+box('כמויות',`<label class="sw"><input type="checkbox" name="per_girl" ${g.per_girl?'checked':''}>אחד לכל ילדה</label>`+inp('need','<span id="nl"></span>',g.need,'type="number" min="-50" max="9999" dir="ltr" style="text-align:right"')+inp('have','כמה יש לי',g.have,'type="number" inputmode="numeric" min="0"'))+box('הערות',`<label class="w"><textarea name="notes" maxlength="1000" aria-label="הערות">${h(g.notes)}</textarea></label>`)+(g.id?'<button type="button" class="del" data-do="gear-del">למחוק את הפריט</button>':''),async v=>{if(!v.name.trim())return toast('צריך שם לפריט');if(await gapi('save',{...v,id:g.id||''})){S.close();draw();toast('נשמר')}});nl()};
+const nl=()=>{const e=$('nl');if(e)e.textContent=S.querySelector('[name=per_girl]').checked?'תוספת מעבר לבנות':'כמה צריך לאירוע'};
+let gt;const girls=n=>{const v=Math.max(1,Math.min(60,G.girls+n));if(v===G.girls)return;G.girls=v;draw();if(gt)clearTimeout(gt);else busy++;gt=setTimeout(async()=>{gt=0;busy--;if(!await gapi('girls',{girls:G.girls}))loadGear()},600)};
+const pick=async id=>{const g=G.gear.find(x=>x.id===id);g.packed=!g.packed;draw();document.querySelector(`[data-pick="${id}"]`)?.focus({preventScroll:true});if(!await gapi('pack',{id,packed:g.packed})){g.packed=!g.packed;draw()}};
 const settings=()=>sheet('החשבון שלי',`<input type="text" name="username" value="lital" autocomplete="username" hidden>${inp('old','הסיסמה עכשיו','','type="password" autocomplete="current-password" dir="ltr"','w')}${inp('new','סיסמה חדשה, לפחות 8 תווים','','type="password" autocomplete="new-password" dir="ltr"','w')}<button type="button" class="del" data-do="logout">לצאת מהחשבון במכשיר הזה</button>`,async v=>{if(await api('password',v)){S.close();toast('הסיסמה הוחלפה')}});
 
 S.addEventListener('submit',async e=>{e.preventDefault();const b=S.querySelector('.foot .btn');if(!onSave||b.disabled)return;b.disabled=true;await onSave(vals());b.disabled=false});
-S.addEventListener('input',clash);
+S.addEventListener('input',()=>{clash();nl()});
 S.addEventListener('change',e=>{if(e.target.name==='package_id'){const p=pack(e.target.value),f=S.querySelector('[name=price]');if(p?.price!=null)f.value=+p.price;clash()}});
 const go=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()};
 const DO={add:()=>newDeal(),settings,close,
@@ -219,11 +251,13 @@ const DO={add:()=>newDeal(),settings,close,
  async quote(){const v=vals();if(!v.phone)return toast('חסר מספר טלפון');if(!v.price)return toast('חסר מחיר להצעה');go(wa(v.phone,quote(v)));if(['new','talking'].includes(v.status)){v.status='quoted';S.querySelector('#s-quoted').checked=true}const r=await api('deal',{...v,id:cur.id||''});if(r){S.close();draw();toast('ההצעה מוכנה בוואטסאפ, נשאר לשלוח')}},
  async 'deal-del'(){if(await ask('למחוק את הליד הזה לתמיד?','למחוק')&&await api('deal_delete',{id:cur.id})){S.close();draw();toast('נמחק')}},
  async 'client-del'(){if(await ask('למחוק את הלקוחה? האירועים שלה יישארו.','למחוק')&&await api('client_delete',{id:cur.id})){S.close();draw();toast('נמחק')}},
+ async unpack(){if(await ask('לנקות את כל הסימונים ולהתחיל רשימה לאירוע חדש?','לנקות')&&await gapi('unpack_all')){gf='all';draw();scrollTo(0,0)}},
+ async 'gear-del'(){if(await ask('למחוק את הפריט מהרשימה?','למחוק')&&await gapi('delete',{id:cur.id})){S.close();draw();toast('נמחק')}},
  async 'pack-del'(){if(await ask('למחוק את החבילה לתמיד?','למחוק')&&await api('package_delete',{id:cur.id})){S.close();draw();toast('נמחק')}},
  again(){const c=cur;S.close();newDeal({name:c.name,phone:c.phone||'',status:'talking',source:'manual'})},
- async logout(){await api('logout');keep(null);D={deals:[],clients:[],packages:[]};loaded=false;S.close();gate()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-do],[data-tab],[data-filter],[data-past],[data-deal],[data-client],[data-pack]');if(!b)return;const s=b.dataset;
- if(s.do)DO[s.do]();else if(s.tab){tab=s.tab;find='';draw();scrollTo(0,0)}else if(s.filter){filter=s.filter;draw()}else if(s.past!==undefined){past=!!s.past;draw()}
+ async logout(){await api('logout');keep(null);D={deals:[],clients:[],packages:[]};G=null;loaded=false;S.close();gate()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do],[data-tab],[data-filter],[data-past],[data-deal],[data-client],[data-pack],[data-gear],[data-pick],[data-girls],[data-gf]');if(!b)return;const s=b.dataset;
+ if(s.do)DO[s.do]();else if(s.tab){tab=s.tab;find='';draw();scrollTo(0,0);if(tab==='gear')loadGear()}else if(s.pick)pick(s.pick);else if(s.girls)girls(+s.girls);else if(s.gf){gf=s.gf;draw()}else if(s.gear!==undefined)gearSheet(G.gear.find(g=>g.id===s.gear)||{area:'שולחן',name:'',notes:''});else if(s.filter){filter=s.filter;draw()}else if(s.past!==undefined){past=!!s.past;draw()}
  else if(s.deal){if(S.open)S.close();dealSheet(D.deals.find(d=>d.id===s.deal))}else if(s.client)clientSheet(D.clients.find(c=>c.id===s.client));else packSheet(D.packages.find(p=>p.id===s.pack)||{active:true,sort:D.packages.length+1})});
 $('main').addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value;draw()}});
 
